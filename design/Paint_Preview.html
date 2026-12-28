@@ -1,0 +1,965 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paint Preview — Smart Wall Paint Visualizer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="754ba10e9c025814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84A32',
+        'success': '#2E6B4E',
+        'warning': '#A36414',
+        'light-primary': '#98331D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A32',
+        'light-on-primary-container': '#FFECE9',
+        'light-secondary': '#4E6358',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E8DA',
+        'light-on-secondary-container': '#21342B',
+        'light-tertiary': '#005E69',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007986',
+        'light-on-tertiary-container': '#D0F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#630E00',
+        'dark-primary-container': '#B84A32',
+        'dark-on-primary-container': '#FFECE9',
+        'dark-secondary': '#B5CCBF',
+        'dark-on-secondary': '#21342B',
+        'dark-secondary-container': '#394D43',
+        'dark-on-secondary-container': '#A7BEB1',
+        'dark-tertiary': '#7BD4E2',
+        'dark-on-tertiary': '#00363D',
+        'dark-tertiary-container': '#007986',
+        'dark-on-tertiary-container': '#D0F8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A43C25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .wall-mask-region {
+      clip-path: polygon(30.5% 5.5%, 73% 5.5%, 73% 55%, 30.5% 55%);
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-gutter-sm rounded-full pr-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_paint</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface hidden sm:inline" data-design-text-token="title-md">Smart Wall</span>
+        </a>
+        <div class="h-5 w-px bg-light-outline-variant hidden sm:block"></div>
+        <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Living Room Makeover</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
+        <a href="../wall-selection/WallSelection.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden md:inline whitespace-nowrap" data-design-text-token="label-md">Back to Wall Selection</span>
+        </a>
+
+        <button id="top-undo-btn" type="button" aria-label="Undo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+        </button>
+        <button id="top-redo-btn" type="button" aria-label="Redo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">redo</span>
+        </button>
+
+        <button id="top-save-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+          <span class="hidden sm:inline whitespace-nowrap" data-design-text-token="label-md">Save Design</span>
+        </button>
+
+        <button id="top-download-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-xs font-label text-label-md shadow-sm transition-colors duration-state-change hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+          <span class="whitespace-nowrap" data-design-text-token="label-md">Download Preview</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Step Progress Strip + Live Feedback Banner -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+      <ol aria-label="Workflow steps" class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm">
+        <li class="flex items-center gap-gutter-xs text-light-secondary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">Upload Room — Completed</span>
+        </li>
+        <li aria-hidden="true" class="text-light-on-surface-variant">/</li>
+        <li class="flex items-center gap-gutter-xs text-light-secondary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">Select Walls — Completed</span>
+        </li>
+        <li aria-hidden="true" class="text-light-on-surface-variant">/</li>
+        <li class="flex items-center gap-gutter-xs text-light-primary">
+          <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+          <span data-design-text-token="label-sm">Choose Colours — Active</span>
+        </li>
+      </ol>
+
+      <div id="workspace-banner" hidden class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+        Design saved
+      </div>
+    </div>
+
+    <!-- Main 3-Column Editing Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[290px_1fr_320px] bg-light-surface-container">
+
+      <!-- Left Panel: Explore Paint Colours -->
+      <aside aria-label="Explore Paint Colours" class="bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Explore Paint Colours</h2>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm" id="colour-count">12</span>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="colour-search" type="search" placeholder="Search colour or HEX..." aria-label="Search paint colours" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant pl-9 pr-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Paint colour categories">
+          <button type="button" data-category="All" class="cat-chip rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">All Colours</button>
+          <button type="button" data-category="Whites &amp; Creams" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Whites &amp; Creams</button>
+          <button type="button" data-category="Beige &amp; Neutrals" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Beige &amp; Neutrals</button>
+          <button type="button" data-category="Blues" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Blues</button>
+          <button type="button" data-category="Greens" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Greens</button>
+          <button type="button" data-category="Greys" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Greys</button>
+          <button type="button" data-category="Earthy Tones" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Earthy Tones</button>
+          <button type="button" data-category="Pinks &amp; Terracotta" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Pinks &amp; Terracotta</button>
+          <button type="button" data-category="Yellows" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Yellows</button>
+          <button type="button" data-category="Bold &amp; Dark Shades" class="cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container" data-design-text-token="label-sm">Bold &amp; Dark Shades</button>
+        </div>
+
+        <!-- Swatch Grid -->
+        <div id="swatch-grid" class="grid grid-cols-2 gap-gutter-sm overflow-y-auto max-h-[480px] pr-1">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+
+      <!-- Central Room Preview Canvas -->
+      <section aria-label="Room Paint Preview Canvas" class="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md items-center justify-between">
+
+        <!-- Canvas Top Controls: Live Preview + Comparison Mode + Zoom/Fullscreen -->
+        <div class="w-full max-w-4xl flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+              <span class="w-2 h-2 rounded-full bg-light-secondary"></span>
+              Live Preview
+            </span>
+            <span id="applied-colour-badge" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+              <span id="applied-badge-dot" class="w-3 h-3 rounded-full border border-light-outline-variant" style="background-color: #A3B09A;"></span>
+              <span id="applied-badge-text">Sage Mist · #A3B09A</span>
+            </span>
+          </div>
+
+          <!-- Before / After Comparison Mode Switcher -->
+          <div class="inline-flex items-center rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5" role="group" aria-label="Comparison view mode">
+            <button type="button" data-view="original" class="view-mode-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Original Room</button>
+            <button type="button" data-view="painted" class="view-mode-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-sm">Painted Room</button>
+            <button type="button" data-view="split" class="view-mode-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary" data-design-text-token="label-sm">Side-by-Side</button>
+          </div>
+
+          <!-- Zoom, Reset, Fullscreen -->
+          <div class="flex items-center gap-gutter-xs">
+            <button id="zoom-out-btn" type="button" aria-label="Zoom out" title="Zoom Out" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_out</span>
+            </button>
+            <span id="zoom-label" class="font-mono text-mono-sm text-light-on-surface-variant px-gutter-xs" data-design-text-token="mono-sm">100%</span>
+            <button id="zoom-in-btn" type="button" aria-label="Zoom in" title="Zoom In" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
+            </button>
+            <button id="reset-preview-btn" type="button" aria-label="Reset preview" title="Reset Preview" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+            </button>
+            <button id="fullscreen-btn" type="button" aria-label="Full-screen preview" title="Full-screen Preview" class="w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Room Photograph & Interactive Paint Overlay Frame -->
+        <div id="canvas-viewport" class="w-full max-w-4xl rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md overflow-hidden relative select-none">
+          <div id="canvas-zoom-layer" class="relative w-full aspect-[16/10] transition-transform duration-200 origin-center">
+
+            <!-- Base Original Room Photo (Neutral White Wall) -->
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVTE3uevdbORT0gL4EwM_74B4mSkqWn9p67nPeqI4LCeeWWRAZxX5r0cbCEbETwQUBkXElcjN0su2Ptc47YYAje1lDZwlLU5pnaRQZJvUamqYr1-J8hkzNGs_r7FraOoodkuXKjXH0pe_il_zkyk8sDBa-U-0WIGy2dLL7ZEMbM1JlN8rL2uI3GiaU8Yy7UznuR7pIRkYSiGcLm_1sk79n7VVqQ9CFCj1DLorP0GODREfywLBEUJ0uH-s" alt="Modern living room with neutral white wall before painting" class="w-full h-full object-cover block" data-stitch-original-src="6929b4a5b8b752e8===../../images/room_living_warm.jpg">
+
+            <!-- Painted Layer (Clipped by comparison split) -->
+            <div id="painted-layer" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 0 0 50%);">
+              <!-- Base photo copy for painted side -->
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVTE3uevdbORT0gL4EwM_74B4mSkqWn9p67nPeqI4LCeeWWRAZxX5r0cbCEbETwQUBkXElcjN0su2Ptc47YYAje1lDZwlLU5pnaRQZJvUamqYr1-J8hkzNGs_r7FraOoodkuXKjXH0pe_il_zkyk8sDBa-U-0WIGy2dLL7ZEMbM1JlN8rL2uI3GiaU8Yy7UznuR7pIRkYSiGcLm_1sk79n7VVqQ9CFCj1DLorP0GODREfywLBEUJ0uH-s" alt aria-hidden="true" class="w-full h-full object-cover block" data-stitch-original-src="6929b4a5b8b752e8===../../images/room_living_warm.jpg">
+
+              <!-- Selected Wall Paint Mask (Multiply preserves wall texture, shadows & lighting) -->
+              <div id="wall-paint-overlay" class="wall-mask-region absolute inset-0 mix-blend-multiply transition-all duration-150" style="background-color: #A3B09A; opacity: 0.85;"></div>
+
+              <!-- Dual-Tone Secondary Half (Hidden unless Dual-Tone active) -->
+              <div id="wall-dual-overlay" hidden class="wall-mask-region absolute inset-0 mix-blend-multiply transition-all duration-150" style="background-color: #F5F0E6; opacity: 0.85; clip-path: polygon(30.5% 30%, 65% 30%, 65% 55%, 30.5% 55%);"></div>
+
+              <!-- Pattern SVG Overlay (Hidden unless Pattern mode active) -->
+              <div id="wall-pattern-overlay" hidden class="wall-mask-region absolute inset-0 mix-blend-multiply opacity-45 pointer-events-none"></div>
+
+              <!-- Finish Sheen Layer (Matte / Satin / Glossy) -->
+              <div id="wall-finish-sheen" class="wall-mask-region absolute inset-0 pointer-events-none transition-opacity duration-150" style="background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 55%); opacity: 0.25;"></div>
+            </div>
+
+            <!-- Before / After Labels -->
+            <div id="label-original" class="absolute bottom-3 left-3 rounded-full bg-dark-surface/75 text-dark-on-background px-gutter-md py-gutter-xs font-label text-label-sm pointer-events-none" data-design-text-token="label-sm">
+              Original · Neutral White
+            </div>
+            <div id="label-painted" class="absolute bottom-3 right-3 rounded-full bg-dark-surface/75 text-dark-on-background px-gutter-md py-gutter-xs font-label text-label-sm pointer-events-none" data-design-text-token="label-sm">
+              Painted · Sage Mist
+            </div>
+
+            <!-- Draggable Comparison Divider -->
+            <div id="split-divider" class="absolute inset-y-0 left-1/2 -translate-x-1/2 w-0.5 bg-light-surface-container-lowest shadow cursor-ew-resize z-10">
+              <button id="split-handle" type="button" aria-label="Drag to compare original and painted room" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-md flex items-center justify-center hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Comparison Slider Scrub Input (Keyboard & Touch Friendly) -->
+        <div id="split-scrubber-wrap" class="w-full max-w-md flex items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Original</span>
+          <input id="split-range" type="range" min="0" max="100" value="50" aria-label="Before and after comparison position" class="w-full accent-light-primary">
+          <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Painted</span>
+        </div>
+
+      </section>
+
+      <!-- Right Panel: Paint Settings -->
+      <aside aria-label="Paint Settings" class="bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md overflow-y-auto">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Paint Settings</h2>
+          <span id="active-mode-pill" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Solid Colour</span>
+        </div>
+
+        <!-- Selected vs Applied Colour + Apply Button -->
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span id="settings-swatch-preview" class="w-9 h-9 rounded-md border border-light-outline-variant shrink-0" style="background-color: #A3B09A;"></span>
+            <div class="min-w-0">
+              <p id="settings-colour-name" class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Sage Mist</p>
+              <p id="settings-colour-hex" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">#A3B09A</p>
+            </div>
+          </div>
+          <button id="apply-colour-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 hover:bg-light-primary-container">
+            <span data-design-text-token="label-sm">Apply Colour</span>
+          </button>
+        </div>
+
+        <!-- Paint Application Sliders -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="opacity-slider" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Opacity</label>
+              <span id="opacity-val" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">85%</span>
+            </div>
+            <input id="opacity-slider" type="range" min="0" max="100" value="85" class="w-full accent-light-primary">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="brightness-slider" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Brightness</label>
+              <span id="brightness-val" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">0%</span>
+            </div>
+            <input id="brightness-slider" type="range" min="-30" max="30" value="0" class="w-full accent-light-primary">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="intensity-slider" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Colour Intensity</label>
+              <span id="intensity-val" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">75%</span>
+            </div>
+            <input id="intensity-slider" type="range" min="20" max="120" value="75" class="w-full accent-light-primary">
+          </div>
+        </div>
+
+        <!-- Paint Finish Cards -->
+        <div>
+          <p class="font-label text-label-md text-light-on-surface mb-gutter-xs" data-design-text-token="label-md">Paint Finish</p>
+          <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Paint Finish">
+            <button type="button" data-finish="Matte" class="finish-card rounded-md border border-light-primary bg-light-surface-container-low p-gutter-xs flex flex-col items-center gap-1 text-center">
+              <span class="w-full h-6 rounded-sm bg-light-secondary/60"></span>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Matte</span>
+            </button>
+            <button type="button" data-finish="Satin" class="finish-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col items-center gap-1 text-center hover:bg-light-surface-container-low">
+              <span class="w-full h-6 rounded-sm" style="background: linear-gradient(125deg, #82917B 0%, #D1E8DA 55%, #82917B 100%);"></span>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Satin</span>
+            </button>
+            <button type="button" data-finish="Glossy" class="finish-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col items-center gap-1 text-center hover:bg-light-surface-container-low">
+              <span class="w-full h-6 rounded-sm" style="background: linear-gradient(125deg, #4E6358 0%, #FFFFFF 45%, #4E6358 100%);"></span>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Glossy</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Wall Design Options -->
+        <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-sm">
+          <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Wall Design Options</p>
+          <div class="grid grid-cols-3 gap-gutter-xs rounded-full bg-light-surface-container-low p-1 border border-light-outline-variant">
+            <button type="button" data-design-mode="solid" class="design-mode-btn rounded-full py-gutter-xs px-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary truncate" data-design-text-token="label-sm">Solid</button>
+            <button type="button" data-design-mode="dual" class="design-mode-btn rounded-full py-gutter-xs px-gutter-xs font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Dual Tone</button>
+            <button type="button" data-design-mode="pattern" class="design-mode-btn rounded-full py-gutter-xs px-gutter-xs font-label text-label-sm text-light-on-surface-variant truncate" data-design-text-token="label-sm">Patterns</button>
+          </div>
+
+          <!-- Dual-Tone Sub-panel -->
+          <div id="dual-tone-panel" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Primary Colour</span>
+              <span id="dual-primary-label" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">#A3B09A</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface block mb-1" data-design-text-token="label-sm">Secondary Colour</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" data-dual="#F5F0E6" aria-label="Warm Ivory" class="dual-swatch w-7 h-7 rounded-full border-2 border-light-primary" style="background-color: #F5F0E6;"></button>
+                <button type="button" data-dual="#D6BFA5" aria-label="Desert Sand" class="dual-swatch w-7 h-7 rounded-full border border-light-outline-variant" style="background-color: #D6BFA5;"></button>
+                <button type="button" data-dual="#B87558" aria-label="Terracotta Clay" class="dual-swatch w-7 h-7 rounded-full border border-light-outline-variant" style="background-color: #B87558;"></button>
+                <button type="button" data-dual="#34465A" aria-label="Midnight Blue" class="dual-swatch w-7 h-7 rounded-full border border-light-outline-variant" style="background-color: #34465A;"></button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Division</span>
+              <div class="inline-flex rounded-full bg-light-surface-container-lowest border border-light-outline-variant p-0.5">
+                <button type="button" data-split-dir="horizontal" class="split-dir-btn rounded-full px-gutter-sm py-0.5 font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container" data-design-text-token="label-sm">Horizontal</button>
+                <button type="button" data-split-dir="vertical" class="split-dir-btn rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Vertical</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pattern / Wallpaper Sub-panel -->
+          <div id="pattern-panel" hidden class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <button type="button" data-pattern="floral" class="pattern-card rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs">
+                <span class="w-7 h-7 rounded-sm bg-light-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-secondary-container" aria-hidden="true">local_florist</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Floral</span>
+              </button>
+              <button type="button" data-pattern="geometric" class="pattern-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs">
+                <span class="w-7 h-7 rounded-sm bg-light-surface-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">hexagon</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Geometric</span>
+              </button>
+              <button type="button" data-pattern="abstract" class="pattern-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs">
+                <span class="w-7 h-7 rounded-sm bg-light-surface-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">waves</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Abstract</span>
+              </button>
+              <button type="button" data-pattern="textured" class="pattern-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs">
+                <span class="w-7 h-7 rounded-sm bg-light-surface-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface" aria-hidden="true">texture</span>
+                </span>
+                <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Textured</span>
+              </button>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="pattern-scale-slider" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Pattern Scale</label>
+                <span id="pattern-scale-val" class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">100%</span>
+              </div>
+              <input id="pattern-scale-slider" type="range" min="50" max="180" value="100" class="w-full accent-light-primary">
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../wall-selection/WallSelection.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Back to Wall Selection</span>
+        </a>
+        <button id="bottom-reset-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Reset Changes</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button id="bottom-download-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+          <span data-design-text-token="label-md">Download Image</span>
+        </button>
+        <button id="bottom-save-btn" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs font-label text-label-md shadow-sm hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+          <span data-design-text-token="label-md">Save Design</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Download Confirmation Modal -->
+  <div id="download-modal" hidden role="dialog" aria-modal="true" aria-labelledby="download-modal-title" class="fixed inset-0 z-50 bg-dark-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-md rounded-xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download_done</span>
+        </span>
+        <div>
+          <h3 id="download-modal-title" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Preview Ready</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Living Room Makeover · High-Resolution JPG</p>
+        </div>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Your painted room preview with <strong id="modal-colour-summary" class="text-light-on-surface">Sage Mist (#A3B09A)</strong> has been prepared for export. Use the canvas toolbar Export option to save your final file.
+      </p>
+      <div class="flex justify-end gap-gutter-sm">
+        <button id="close-download-modal" type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs font-label text-label-md hover:bg-light-primary-container">
+          <span data-design-text-token="label-md">Done</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SWATCHES = [
+        { name: 'Sage Mist', hex: '#A3B09A', category: 'Greens' },
+        { name: 'Warm Ivory', hex: '#F5F0E6', category: 'Whites & Creams' },
+        { name: 'Ocean Breeze', hex: '#8FAFC1', category: 'Blues' },
+        { name: 'Desert Sand', hex: '#D6BFA5', category: 'Beige & Neutrals' },
+        { name: 'Terracotta Clay', hex: '#B87558', category: 'Pinks & Terracotta' },
+        { name: 'Midnight Blue', hex: '#34465A', category: 'Bold & Dark Shades' },
+        { name: 'Soft Lavender', hex: '#C4B5D5', category: 'Pinks & Terracotta' },
+        { name: 'Forest Green', hex: '#536B56', category: 'Greens' },
+        { name: 'Alabaster Cream', hex: '#F8F6F1', category: 'Whites & Creams' },
+        { name: 'Greige Stone', hex: '#B7B1A8', category: 'Greys' },
+        { name: 'Ochre Sun', hex: '#D9A75A', category: 'Yellows' },
+        { name: 'Warm Sienna', hex: '#9E6146', category: 'Earthy Tones' }
+      ];
+
+      const state = {
+        selectedHex: '#A3B09A',
+        selectedName: 'Sage Mist',
+        appliedHex: '#A3B09A',
+        appliedName: 'Sage Mist',
+        dualHex: '#F5F0E6',
+        splitDir: 'horizontal',
+        designMode: 'solid',
+        pattern: 'floral',
+        patternScale: 100,
+        finish: 'Matte',
+        opacity: 85,
+        brightness: 0,
+        intensity: 75,
+        viewMode: 'split',
+        splitPercent: 50,
+        zoom: 1,
+        activeCategory: 'All',
+        search: ''
+      };
+
+      const historyStack = [];
+      let historyIndex = -1;
+
+      const swatchGrid = document.getElementById('swatch-grid');
+      const colourCount = document.getElementById('colour-count');
+      const colourSearch = document.getElementById('colour-search');
+      const paintedLayer = document.getElementById('painted-layer');
+      const wallPaintOverlay = document.getElementById('wall-paint-overlay');
+      const wallDualOverlay = document.getElementById('wall-dual-overlay');
+      const wallPatternOverlay = document.getElementById('wall-pattern-overlay');
+      const wallFinishSheen = document.getElementById('wall-finish-sheen');
+      const splitDivider = document.getElementById('split-divider');
+      const splitRange = document.getElementById('split-range');
+      const splitScrubberWrap = document.getElementById('split-scrubber-wrap');
+      const labelOriginal = document.getElementById('label-original');
+      const labelPainted = document.getElementById('label-painted');
+      const workspaceBanner = document.getElementById('workspace-banner');
+      const canvasZoomLayer = document.getElementById('canvas-zoom-layer');
+      const zoomLabel = document.getElementById('zoom-label');
+
+      function showBanner(msg) {
+        workspaceBanner.textContent = msg;
+        workspaceBanner.hidden = false;
+        clearTimeout(showBanner._t);
+        showBanner._t = setTimeout(() => { workspaceBanner.hidden = true; }, 2600);
+      }
+
+      function pushHistory() {
+        historyStack.splice(historyIndex + 1);
+        historyStack.push(JSON.stringify({
+          appliedHex: state.appliedHex,
+          appliedName: state.appliedName,
+          designMode: state.designMode,
+          finish: state.finish,
+          opacity: state.opacity
+        }));
+        historyIndex = historyStack.length - 1;
+      }
+
+      function renderSwatches() {
+        const q = state.search.trim().toLowerCase();
+        const filtered = SWATCHES.filter((s) => {
+          const catOk = state.activeCategory === 'All' || s.category === state.activeCategory;
+          const searchOk = !q || s.name.toLowerCase().includes(q) || s.hex.toLowerCase().includes(q);
+          return catOk && searchOk;
+        });
+        colourCount.textContent = String(filtered.length);
+        swatchGrid.innerHTML = filtered.map((s) => {
+          const isSel = s.hex === state.selectedHex;
+          return `
+            <button type="button" data-hex="${s.hex}" data-name="${s.name}"
+              class="swatch-btn text-left rounded-md p-gutter-xs border ${isSel ? 'border-light-primary ring-2 ring-light-primary/30 bg-light-surface-container-low' : 'border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low'} flex flex-col gap-1">
+              <span class="w-full h-11 rounded-sm border border-light-outline-variant block" style="background-color: ${s.hex};"></span>
+              <span class="font-label text-label-sm text-light-on-surface truncate w-full" data-design-text-token="label-sm">${s.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">${s.hex}</span>
+            </button>
+          `;
+        }).join('');
+
+        swatchGrid.querySelectorAll('.swatch-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedHex = btn.dataset.hex;
+            state.selectedName = btn.dataset.name;
+            state.appliedHex = state.selectedHex;
+            state.appliedName = state.selectedName;
+            pushHistory();
+            syncAll();
+          });
+        });
+      }
+
+      function getPatternBg(pattern, scale) {
+        const size = Math.round(32 * (scale / 100));
+        if (pattern === 'geometric') {
+          return `repeating-linear-gradient(45deg, rgba(41,43,41,0.18) 0 2px, transparent 2px ${size}px), repeating-linear-gradient(-45deg, rgba(41,43,41,0.18) 0 2px, transparent 2px ${size}px)`;
+        }
+        if (pattern === 'abstract') {
+          return `radial-gradient(circle at 30% 30%, rgba(41,43,41,0.22) 0, rgba(41,43,41,0.22) ${Math.round(size * 0.25)}px, transparent ${Math.round(size * 0.4)}px)`;
+        }
+        if (pattern === 'textured') {
+          return `repeating-linear-gradient(0deg, rgba(41,43,41,0.12) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgba(41,43,41,0.1) 0 1px, transparent 1px 4px)`;
+        }
+        return `radial-gradient(circle, rgba(255,255,255,0.35) 2px, transparent 3px)`;
+      }
+
+      function syncAll() {
+        // Wall paint appearance
+        wallPaintOverlay.style.backgroundColor = state.appliedHex;
+        wallPaintOverlay.style.opacity = String(state.opacity / 100);
+        const bright = 1 + state.brightness / 100;
+        const sat = state.intensity / 75;
+        wallPaintOverlay.style.filter = `brightness(${bright}) saturate(${sat})`;
+
+        // Dual tone
+        if (state.designMode === 'dual') {
+          wallDualOverlay.hidden = false;
+          wallDualOverlay.style.backgroundColor = state.dualHex;
+          wallDualOverlay.style.opacity = String(state.opacity / 100);
+          wallDualOverlay.style.clipPath = state.splitDir === 'horizontal'
+            ? 'polygon(30.5% 30%, 65% 30%, 65% 55%, 30.5% 55%)'
+            : 'polygon(47.75% 5.5%, 65% 5.5%, 65% 55%, 47.75% 55%)';
+        } else {
+          wallDualOverlay.hidden = true;
+        }
+
+        // Pattern overlay
+        if (state.designMode === 'pattern') {
+          wallPatternOverlay.hidden = false;
+          wallPatternOverlay.style.backgroundImage = getPatternBg(state.pattern, state.patternScale);
+          wallPatternOverlay.style.backgroundSize = `${Math.round(36 * (state.patternScale / 100))}px ${Math.round(36 * (state.patternScale / 100))}px`;
+        } else {
+          wallPatternOverlay.hidden = true;
+        }
+
+        // Finish sheen
+        wallFinishSheen.style.opacity = state.finish === 'Matte' ? '0.05' : state.finish === 'Satin' ? '0.28' : '0.55';
+
+        // View mode & split
+        if (state.viewMode === 'original') {
+          paintedLayer.style.clipPath = 'inset(0 0 0 100%)';
+          splitDivider.hidden = true;
+          splitScrubberWrap.hidden = true;
+          labelOriginal.hidden = false;
+          labelPainted.hidden = true;
+        } else if (state.viewMode === 'painted') {
+          paintedLayer.style.clipPath = 'inset(0 0 0 0%)';
+          splitDivider.hidden = true;
+          splitScrubberWrap.hidden = true;
+          labelOriginal.hidden = true;
+          labelPainted.hidden = false;
+        } else {
+          paintedLayer.style.clipPath = `inset(0 0 0 ${state.splitPercent}%)`;
+          splitDivider.hidden = false;
+          splitDivider.style.left = `${state.splitPercent}%`;
+          splitScrubberWrap.hidden = false;
+          labelOriginal.hidden = false;
+          labelPainted.hidden = false;
+        }
+
+        // Badges & Settings summary
+        document.getElementById('applied-badge-dot').style.backgroundColor = state.appliedHex;
+        document.getElementById('applied-badge-text').textContent = `${state.appliedName} · ${state.appliedHex}`;
+        document.getElementById('settings-swatch-preview').style.backgroundColor = state.selectedHex;
+        document.getElementById('settings-colour-name').textContent = state.selectedName;
+        document.getElementById('settings-colour-hex').textContent = state.selectedHex;
+        document.getElementById('dual-primary-label').textContent = state.appliedHex;
+        document.getElementById('modal-colour-summary').textContent = `${state.appliedName} (${state.appliedHex})`;
+        labelPainted.textContent = `Painted · ${state.appliedName}`;
+        document.getElementById('active-mode-pill').textContent =
+          state.designMode === 'dual' ? 'Dual Tone' : state.designMode === 'pattern' ? 'Patterns' : 'Solid Colour';
+
+        document.getElementById('dual-tone-panel').hidden = state.designMode !== 'dual';
+        document.getElementById('pattern-panel').hidden = state.designMode !== 'pattern';
+        renderSwatches();
+      }
+
+      // Category chips
+      document.querySelectorAll('.cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.activeCategory = chip.dataset.category;
+          document.querySelectorAll('.cat-chip').forEach((c) => {
+            const active = c === chip;
+            c.className = active
+              ? 'cat-chip rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm'
+              : 'cat-chip rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:bg-light-surface-container';
+          });
+          renderSwatches();
+        });
+      });
+
+      colourSearch.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderSwatches();
+      });
+
+      // View mode buttons
+      document.querySelectorAll('.view-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.view;
+          document.querySelectorAll('.view-mode-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'view-mode-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary'
+              : 'view-mode-btn rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface';
+          });
+          syncAll();
+        });
+      });
+
+      // Comparison range & drag
+      splitRange.addEventListener('input', (e) => {
+        state.splitPercent = Number(e.target.value);
+        syncAll();
+      });
+
+      let dragging = false;
+      const viewport = document.getElementById('canvas-viewport');
+      document.getElementById('split-handle').addEventListener('pointerdown', () => { dragging = true; });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const rect = viewport.getBoundingClientRect();
+        const pct = Math.max(5, Math.min(95, ((e.clientX - rect.left) / rect.width) * 100));
+        state.splitPercent = Math.round(pct);
+        splitRange.value = String(state.splitPercent);
+        syncAll();
+      });
+
+      // Sliders
+      document.getElementById('opacity-slider').addEventListener('input', (e) => {
+        state.opacity = Number(e.target.value);
+        document.getElementById('opacity-val').textContent = `${state.opacity}%`;
+        syncAll();
+      });
+      document.getElementById('brightness-slider').addEventListener('input', (e) => {
+        state.brightness = Number(e.target.value);
+        document.getElementById('brightness-val').textContent = `${state.brightness > 0 ? '+' : ''}${state.brightness}%`;
+        syncAll();
+      });
+      document.getElementById('intensity-slider').addEventListener('input', (e) => {
+        state.intensity = Number(e.target.value);
+        document.getElementById('intensity-val').textContent = `${state.intensity}%`;
+        syncAll();
+      });
+      document.getElementById('pattern-scale-slider').addEventListener('input', (e) => {
+        state.patternScale = Number(e.target.value);
+        document.getElementById('pattern-scale-val').textContent = `${state.patternScale}%`;
+        syncAll();
+      });
+
+      // Finish cards
+      document.querySelectorAll('.finish-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.finish = card.dataset.finish;
+          document.querySelectorAll('.finish-card').forEach((c) => {
+            c.className = c === card
+              ? 'finish-card rounded-md border border-light-primary bg-light-surface-container-low p-gutter-xs flex flex-col items-center gap-1 text-center'
+              : 'finish-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex flex-col items-center gap-1 text-center hover:bg-light-surface-container-low';
+          });
+          syncAll();
+        });
+      });
+
+      // Design mode buttons
+      document.querySelectorAll('.design-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.designMode = btn.dataset.designMode;
+          document.querySelectorAll('.design-mode-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'design-mode-btn rounded-full py-gutter-xs px-gutter-xs font-label text-label-sm bg-light-primary text-light-on-primary truncate'
+              : 'design-mode-btn rounded-full py-gutter-xs px-gutter-xs font-label text-label-sm text-light-on-surface-variant truncate';
+          });
+          syncAll();
+        });
+      });
+
+      // Dual tone controls
+      document.querySelectorAll('.dual-swatch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          state.dualHex = sw.dataset.dual;
+          document.querySelectorAll('.dual-swatch').forEach((s) => {
+            s.className = s === sw
+              ? 'dual-swatch w-7 h-7 rounded-full border-2 border-light-primary'
+              : 'dual-swatch w-7 h-7 rounded-full border border-light-outline-variant';
+          });
+          syncAll();
+        });
+      });
+      document.querySelectorAll('.split-dir-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.splitDir = btn.dataset.splitDir;
+          document.querySelectorAll('.split-dir-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'split-dir-btn rounded-full px-gutter-sm py-0.5 font-label text-label-sm bg-light-secondary-container text-light-on-secondary-container'
+              : 'split-dir-btn rounded-full px-gutter-sm py-0.5 font-label text-label-sm text-light-on-surface-variant';
+          });
+          syncAll();
+        });
+      });
+
+      // Pattern cards
+      document.querySelectorAll('.pattern-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          state.pattern = card.dataset.pattern;
+          document.querySelectorAll('.pattern-card').forEach((c) => {
+            c.className = c === card
+              ? 'pattern-card rounded-md border border-light-primary bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs'
+              : 'pattern-card rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xs flex items-center gap-gutter-xs';
+          });
+          syncAll();
+        });
+      });
+
+      // Apply, Save, Reset, Zoom, Fullscreen, Download
+      document.getElementById('apply-colour-btn').addEventListener('click', () => {
+        state.appliedHex = state.selectedHex;
+        state.appliedName = state.selectedName;
+        pushHistory();
+        syncAll();
+        showBanner(`Applied ${state.appliedName} (${state.appliedHex})`);
+      });
+
+      function handleSave() {
+        showBanner('Saving progress...');
+        setTimeout(() => showBanner('Design saved to Living Room Makeover'), 600);
+      }
+      document.getElementById('top-save-btn').addEventListener('click', handleSave);
+      document.getElementById('bottom-save-btn').addEventListener('click', handleSave);
+
+      function handleReset() {
+        state.selectedHex = '#A3B09A';
+        state.selectedName = 'Sage Mist';
+        state.appliedHex = '#A3B09A';
+        state.appliedName = 'Sage Mist';
+        state.designMode = 'solid';
+        state.finish = 'Matte';
+        state.opacity = 85;
+        state.brightness = 0;
+        state.intensity = 75;
+        state.zoom = 1;
+        canvasZoomLayer.style.transform = 'scale(1)';
+        zoomLabel.textContent = '100%';
+        syncAll();
+        showBanner('Preview reset to Sage Mist');
+      }
+      document.getElementById('reset-preview-btn').addEventListener('click', handleReset);
+      document.getElementById('bottom-reset-btn').addEventListener('click', handleReset);
+
+      document.getElementById('zoom-in-btn').addEventListener('click', () => {
+        state.zoom = Math.min(1.6, +(state.zoom + 0.15).toFixed(2));
+        canvasZoomLayer.style.transform = `scale(${state.zoom})`;
+        zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+      });
+      document.getElementById('zoom-out-btn').addEventListener('click', () => {
+        state.zoom = Math.max(0.85, +(state.zoom - 0.15).toFixed(2));
+        canvasZoomLayer.style.transform = `scale(${state.zoom})`;
+        zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+      });
+
+      document.getElementById('fullscreen-btn').addEventListener('click', () => {
+        if (!document.fullscreenElement && viewport.requestFullscreen) {
+          viewport.requestFullscreen().catch(() => {});
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      });
+
+      document.getElementById('top-undo-btn').addEventListener('click', () => {
+        if (historyIndex > 0) {
+          historyIndex--;
+          Object.assign(state, JSON.parse(historyStack[historyIndex]));
+          syncAll();
+          showBanner('Undid last change');
+        }
+      });
+      document.getElementById('top-redo-btn').addEventListener('click', () => {
+        if (historyIndex < historyStack.length - 1) {
+          historyIndex++;
+          Object.assign(state, JSON.parse(historyStack[historyIndex]));
+          syncAll();
+          showBanner('Redid change');
+        }
+      });
+
+      const downloadModal = document.getElementById('download-modal');
+      document.getElementById('top-download-btn').addEventListener('click', () => { downloadModal.hidden = false; });
+      document.getElementById('bottom-download-btn').addEventListener('click', () => { downloadModal.hidden = false; });
+      document.getElementById('close-download-modal').addEventListener('click', () => { downloadModal.hidden = true; });
+
+      pushHistory();
+      syncAll();
+    })();
+  </script>
+
+
+</body></html>

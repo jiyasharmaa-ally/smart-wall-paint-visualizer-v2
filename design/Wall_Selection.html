@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall Selection — Smart Wall Paint Visualizer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="754ba10e9c025814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84A32',
+        'success': '#2E6B4E',
+        'warning': '#A36414',
+        'light-primary': '#98331D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A32',
+        'light-on-primary-container': '#FFECE9',
+        'light-secondary': '#4E6358',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E8DA',
+        'light-on-secondary-container': '#21342B',
+        'light-tertiary': '#005E69',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007986',
+        'light-on-tertiary-container': '#D0F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#630E00',
+        'dark-primary-container': '#B84A32',
+        'dark-on-primary-container': '#FFECE9',
+        'dark-secondary': '#B5CCBF',
+        'dark-on-secondary': '#21342B',
+        'dark-secondary-container': '#394D43',
+        'dark-on-secondary-container': '#A7BEB1',
+        'dark-tertiary': '#7BD4E2',
+        'dark-on-tertiary': '#00363D',
+        'dark-tertiary-container': '#007986',
+        'dark-on-tertiary-container': '#D0F8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A43C25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Compact Top Editing Toolbar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../user-dashboard/UserDashboard.html" class="flex items-center gap-gutter-sm rounded-full pr-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_paint</span>
+          </span>
+          <span class="font-headline text-title-md text-light-on-surface hidden sm:inline" data-design-text-token="title-md">Smart Wall</span>
+        </a>
+        <div class="h-5 w-px bg-light-outline-variant hidden sm:block"></div>
+        <h1 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Living Room Makeover</h1>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-xs sm:gap-gutter-sm">
+        <a href="../upload-room/UploadRoom.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden md:inline" data-design-text-token="label-md">Back to Upload</span>
+        </a>
+
+        <button id="top-undo-btn" type="button" aria-label="Undo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+        </button>
+        <button id="top-redo-btn" type="button" aria-label="Redo" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">redo</span>
+        </button>
+
+        <button id="top-reset-btn" type="button" class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Reset Selection</span>
+        </button>
+
+        <button id="top-save-btn" type="button" class="hidden md:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+          <span data-design-text-token="label-md">Save Progress</span>
+        </button>
+
+        <button id="toggle-properties-btn" type="button" class="lg:hidden inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-md">Properties</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../paint-preview/PaintPreview.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md sm:px-gutter-lg py-gutter-xs font-label text-label-md shadow-sm transition-colors duration-state-change hover:bg-light-primary-container">
+          <span data-design-text-token="label-md">Continue to Paint Preview</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Compact Progress Strip -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+      <ol aria-label="Workflow steps" class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm">
+        <li class="flex items-center gap-gutter-xs text-light-secondary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">Upload Room — Completed</span>
+        </li>
+        <li aria-hidden="true" class="text-light-on-surface-variant">/</li>
+        <li class="flex items-center gap-gutter-xs text-light-primary">
+          <span class="w-2 h-2 rounded-full bg-light-primary"></span>
+          <span data-design-text-token="label-sm">Select Walls — Active</span>
+        </li>
+        <li aria-hidden="true" class="text-light-on-surface-variant">/</li>
+        <li class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <span data-design-text-token="label-sm">Choose Colours — Upcoming</span>
+        </li>
+      </ol>
+
+      <!-- Live Feedback Banner (Cleared / No Selection Warning / Saved) -->
+      <div id="workspace-banner" hidden class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">
+        Selection updated
+      </div>
+    </div>
+
+    <!-- Main 3-Column Editing Workspace -->
+    <main class="flex-1 grid grid-cols-1 lg:grid-cols-[68px_1fr_320px] bg-light-surface-container">
+
+      <!-- Left Editing Toolbar -->
+      <aside aria-label="Wall editing tools" class="bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-xs flex lg:flex-col items-center justify-start gap-gutter-xs overflow-x-auto">
+        <button id="tool-brush" type="button" aria-pressed="true" title="Brush Selection" class="edit-tool-btn w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">brush</span>
+        </button>
+        <button id="tool-polygon" type="button" aria-pressed="false" title="Polygon Selection" class="edit-tool-btn w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pentagon</span>
+        </button>
+        <button id="tool-eraser" type="button" aria-pressed="false" title="Eraser" class="edit-tool-btn w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ink_eraser</span>
+        </button>
+
+        <div class="w-px h-6 lg:w-8 lg:h-px bg-light-outline-variant my-gutter-xs shrink-0"></div>
+
+        <button id="rail-undo" type="button" title="Undo" aria-label="Undo" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">undo</span>
+        </button>
+        <button id="rail-redo" type="button" title="Redo" aria-label="Redo" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">redo</span>
+        </button>
+        <button id="rail-clear" type="button" title="Clear Selection" aria-label="Clear Selection" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-error-container hover:text-light-on-error-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete_sweep</span>
+        </button>
+
+        <div class="w-px h-6 lg:w-8 lg:h-px bg-light-outline-variant my-gutter-xs shrink-0"></div>
+
+        <button id="zoom-in-btn" type="button" title="Zoom In" aria-label="Zoom In" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_in</span>
+        </button>
+        <button id="zoom-out-btn" type="button" title="Zoom Out" aria-label="Zoom Out" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">zoom_out</span>
+        </button>
+        <button id="zoom-fit-btn" type="button" title="Fit to Screen" aria-label="Fit to Screen" class="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fit_screen</span>
+        </button>
+      </aside>
+
+      <!-- Central Image Canvas (65-70% workspace focus) -->
+      <section aria-label="Wall selection canvas" class="p-gutter-md lg:p-gutter-lg flex flex-col items-center justify-center gap-gutter-md overflow-hidden relative">
+        <div id="canvas-viewport" class="relative w-full max-w-4xl aspect-video rounded-lg overflow-hidden bg-light-surface-container-highest border border-light-outline-variant shadow-md select-none">
+          <div id="canvas-zoom-layer" class="relative w-full h-full origin-center transition-transform duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVTE3uevdbORT0gL4EwM_74B4mSkqWn9p67nPeqI4LCeeWWRAZxX5r0cbCEbETwQUBkXElcjN0su2Ptc47YYAje1lDZwlLU5pnaRQZJvUamqYr1-J8hkzNGs_r7FraOoodkuXKjXH0pe_il_zkyk8sDBa-U-0WIGy2dLL7ZEMbM1JlN8rL2uI3GiaU8Yy7UznuR7pIRkYSiGcLm_1sk79n7VVqQ9CFCj1DLorP0GODREfywLBEUJ0uH-s" alt="Modern living room photograph with main wall selected" class="w-full h-full object-cover block pointer-events-none" data-stitch-original-src="6929b4a5b8b752e8===../../images/room_living_warm.jpg">
+            <canvas id="selection-canvas" class="absolute inset-0 w-full h-full cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Top Canvas Status Pill -->
+          <div class="absolute top-gutter-sm left-gutter-sm z-10 flex items-center gap-gutter-xs pointer-events-none">
+            <span id="overlay-status-pill" class="rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm" data-design-text-token="label-sm">
+              Main Wall Selected · Furniture &amp; Trim Excluded
+            </span>
+          </div>
+
+          <!-- Polygon Close Action when active -->
+          <button id="btn-complete-poly" type="button" hidden class="absolute bottom-gutter-md right-gutter-md z-20 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shadow-md">
+            Complete Polygon
+          </button>
+        </div>
+
+        <!-- No Selection Warning Banner (shown when cleared) -->
+        <div id="no-selection-warning" hidden class="w-full max-w-4xl rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+            <span class="font-body text-body-sm" data-design-text-token="body-sm">No wall area is currently selected. Use Brush or Polygon to mark a wall, or click Reset Selection.</span>
+          </div>
+          <button id="restore-sample-btn" type="button" class="rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">
+            Restore Wall
+          </button>
+        </div>
+      </section>
+
+      <!-- Right Properties Panel ("Selection Properties") -->
+      <aside id="properties-panel" aria-label="Selection Properties" class="hidden lg:flex flex-col justify-between gap-gutter-lg bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant p-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Selection Properties</h2>
+
+          <!-- Selection Tool Settings -->
+          <div class="flex flex-col gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Tool</span>
+              <span id="prop-active-tool" class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Brush Selection</span>
+            </div>
+
+            <!-- Brush Size Slider -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Brush Size</span>
+                <span id="prop-brush-size" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">28px</span>
+              </div>
+              <input id="brush-slider" type="range" min="8" max="64" value="28" class="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+            </label>
+
+            <!-- Selection Opacity Slider -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Selection Opacity</span>
+                <span id="prop-opacity" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">45%</span>
+              </div>
+              <input id="opacity-slider" type="range" min="15" max="85" value="45" class="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+            </label>
+
+            <!-- Edge Softness Slider -->
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Edge Softness</span>
+                <span id="prop-softness" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2px</span>
+              </div>
+              <input id="softness-slider" type="range" min="0" max="10" value="2" class="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-secondary cursor-pointer">
+            </label>
+          </div>
+
+          <!-- Selection Information -->
+          <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Selection Information</h3>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Status</span>
+              <span id="prop-status" class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Ready</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Selected Walls</span>
+              <span id="prop-wall-count" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">1</span>
+            </div>
+            <label class="flex items-center justify-between pt-gutter-xs cursor-pointer">
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Show Selection Overlay</span>
+              <input id="visibility-toggle" type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+            </label>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button id="panel-clear-btn" type="button" class="rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-error-container hover:text-light-on-error-container">
+                <span data-design-text-token="label-md">Clear</span>
+              </button>
+              <button id="panel-apply-btn" type="button" class="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-label text-label-md hover:bg-light-surface-container flex items-center justify-center">
+                <span class="truncate" data-design-text-token="label-md">Apply Selection</span>
+              </button>
+            </div>
+            <a href="../paint-preview/PaintPreview.html" class="w-full inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg shadow-sm hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Continue to Paint Preview</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Instruction Card -->
+        <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Carefully select only the wall surfaces you want to repaint. You can refine your selection using the brush or polygon tool.
+          </p>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- Bottom Information Bar -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md lg:px-gutter-lg py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <span data-design-text-token="mono-sm">3840 × 2160 px</span>
+        <span aria-hidden="true">·</span>
+        <span id="bottom-zoom" data-design-text-token="mono-sm">Zoom: 100%</span>
+        <span aria-hidden="true">·</span>
+        <span id="bottom-tool" data-design-text-token="mono-sm">Tool: Brush Selection</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs text-light-secondary">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud_done</span>
+        <span id="autosave-label" data-design-text-token="mono-sm">Autosaved just now</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('selection-canvas');
+      const ctx = canvas.getContext('2d');
+      const viewport = document.getElementById('canvas-viewport');
+      const zoomLayer = document.getElementById('canvas-zoom-layer');
+      const maskCanvas = document.createElement('canvas');
+      const maskCtx = maskCanvas.getContext('2d');
+
+      let state = {
+        tool: 'brush',
+        brushSize: 28,
+        opacity: 0.45,
+        softness: 2,
+        zoom: 1,
+        visible: true,
+        isDrawing: false,
+        polyPoints: [],
+        history: [],
+        historyIndex: -1,
+        hasSelection: true
+      };
+
+      function syncSize() {
+        const w = viewport.clientWidth || 960;
+        const h = viewport.clientHeight || 540;
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          maskCanvas.width = w;
+          maskCanvas.height = h;
+          seedMainWall();
+          render();
+        }
+      }
+
+      // Pre-select only the main living room wall (above sofa, avoiding window frame)
+      function seedMainWall() {
+        const w = maskCanvas.width;
+        const h = maskCanvas.height;
+        maskCtx.clearRect(0, 0, w, h);
+        maskCtx.fillStyle = '#FFFFFF';
+        maskCtx.beginPath();
+        maskCtx.moveTo(w * 0.36, h * 0.05);
+        maskCtx.lineTo(w * 0.88, h * 0.05);
+        maskCtx.lineTo(w * 0.88, h * 0.54);
+        maskCtx.lineTo(w * 0.36, h * 0.54);
+        maskCtx.closePath();
+        maskCtx.fill();
+        state.hasSelection = true;
+        document.getElementById('no-selection-warning').hidden = true;
+        document.getElementById('prop-status').textContent = 'Ready';
+        document.getElementById('prop-wall-count').textContent = '1';
+        pushHistory();
+      }
+
+      function pushHistory() {
+        const snap = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height);
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        state.history.push(snap);
+        if (state.history.length > 20) state.history.shift();
+        state.historyIndex = state.history.length - 1;
+      }
+
+      function render() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        if (!state.visible) return;
+
+        ctx.save();
+        ctx.globalAlpha = state.opacity;
+        ctx.drawImage(maskCanvas, 0, 0);
+        ctx.globalCompositeOperation = 'source-in';
+        ctx.fillStyle = '#B84A32';
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+
+        // Visible dashed selection boundary around main wall
+        if (state.hasSelection) {
+          ctx.save();
+          ctx.strokeStyle = '#98331D';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 4]);
+          ctx.strokeRect(w * 0.36, h * 0.05, w * 0.52, h * 0.49);
+          ctx.restore();
+        }
+
+        if (state.tool === 'polygon' && state.polyPoints.length > 0) {
+          ctx.save();
+          ctx.strokeStyle = '#98331D';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          state.polyPoints.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y)));
+          ctx.stroke();
+          state.polyPoints.forEach((pt) => {
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+      }
+
+      function getPt(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+          y: ((e.clientY - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      function paint(pt) {
+        maskCtx.save();
+        maskCtx.globalCompositeOperation = state.tool === 'eraser' ? 'destination-out' : 'source-over';
+        maskCtx.fillStyle = '#FFFFFF';
+        maskCtx.beginPath();
+        maskCtx.arc(pt.x, pt.y, state.brushSize / 2, 0, Math.PI * 2);
+        maskCtx.fill();
+        maskCtx.restore();
+        state.hasSelection = true;
+        document.getElementById('no-selection-warning').hidden = true;
+        render();
+      }
+
+      canvas.addEventListener('mousedown', (e) => {
+        const pt = getPt(e);
+        if (state.tool === 'polygon') {
+          state.polyPoints.push(pt);
+          document.getElementById('btn-complete-poly').hidden = state.polyPoints.length < 3;
+          render();
+          return;
+        }
+        state.isDrawing = true;
+        paint(pt);
+      });
+      window.addEventListener('mousemove', (e) => { if (state.isDrawing) paint(getPt(e)); });
+      window.addEventListener('mouseup', () => { if (state.isDrawing) { state.isDrawing = false; pushHistory(); } });
+
+      document.getElementById('btn-complete-poly').addEventListener('click', () => {
+        maskCtx.save();
+        maskCtx.fillStyle = '#FFFFFF';
+        maskCtx.beginPath();
+        state.polyPoints.forEach((pt, i) => (i === 0 ? maskCtx.moveTo(pt.x, pt.y) : maskCtx.lineTo(pt.x, pt.y)));
+        maskCtx.closePath();
+        maskCtx.fill();
+        maskCtx.restore();
+        state.polyPoints = [];
+        state.hasSelection = true;
+        document.getElementById('btn-complete-poly').hidden = true;
+        document.getElementById('no-selection-warning').hidden = true;
+        pushHistory();
+        render();
+      });
+
+      const toolNames = { brush: 'Brush Selection', polygon: 'Polygon Selection', eraser: 'Eraser' };
+      function setTool(t) {
+        state.tool = t;
+        ['brush', 'polygon', 'eraser'].forEach((id) => {
+          const btn = document.getElementById('tool-' + id);
+          const active = id === t;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'edit-tool-btn w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change'
+            : 'edit-tool-btn w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container';
+        });
+        document.getElementById('prop-active-tool').textContent = toolNames[t];
+        document.getElementById('bottom-tool').textContent = 'Tool: ' + toolNames[t];
+      }
+
+      document.getElementById('tool-brush').addEventListener('click', () => setTool('brush'));
+      document.getElementById('tool-polygon').addEventListener('click', () => setTool('polygon'));
+      document.getElementById('tool-eraser').addEventListener('click', () => setTool('eraser'));
+
+      function clearSelection() {
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        state.polyPoints = [];
+        state.hasSelection = false;
+        document.getElementById('no-selection-warning').hidden = false;
+        document.getElementById('prop-status').textContent = 'Empty';
+        document.getElementById('prop-wall-count').textContent = '0';
+        const banner = document.getElementById('workspace-banner');
+        banner.textContent = 'Selection cleared';
+        banner.hidden = false;
+        pushHistory();
+        render();
+      }
+
+      document.getElementById('rail-clear').addEventListener('click', clearSelection);
+      document.getElementById('panel-clear-btn').addEventListener('click', clearSelection);
+      document.getElementById('top-reset-btn').addEventListener('click', () => { seedMainWall(); render(); });
+      document.getElementById('restore-sample-btn').addEventListener('click', () => { seedMainWall(); render(); });
+
+      function undo() {
+        if (state.historyIndex > 0) {
+          state.historyIndex--;
+          maskCtx.putImageData(state.history[state.historyIndex], 0, 0);
+          render();
+        }
+      }
+      function redo() {
+        if (state.historyIndex < state.history.length - 1) {
+          state.historyIndex++;
+          maskCtx.putImageData(state.history[state.historyIndex], 0, 0);
+          render();
+        }
+      }
+      document.getElementById('top-undo-btn').addEventListener('click', undo);
+      document.getElementById('rail-undo').addEventListener('click', undo);
+      document.getElementById('top-redo-btn').addEventListener('click', redo);
+      document.getElementById('rail-redo').addEventListener('click', redo);
+
+      function setZoom(z) {
+        state.zoom = Math.max(0.75, Math.min(2, z));
+        zoomLayer.style.transform = `scale(${state.zoom})`;
+        document.getElementById('bottom-zoom').textContent = `Zoom: ${Math.round(state.zoom * 100)}%`;
+      }
+      document.getElementById('zoom-in-btn').addEventListener('click', () => setZoom(state.zoom + 0.15));
+      document.getElementById('zoom-out-btn').addEventListener('click', () => setZoom(state.zoom - 0.15));
+      document.getElementById('zoom-fit-btn').addEventListener('click', () => setZoom(1));
+
+      document.getElementById('brush-slider').addEventListener('input', (e) => {
+        state.brushSize = Number(e.target.value);
+        document.getElementById('prop-brush-size').textContent = e.target.value + 'px';
+      });
+      document.getElementById('opacity-slider').addEventListener('input', (e) => {
+        state.opacity = Number(e.target.value) / 100;
+        document.getElementById('prop-opacity').textContent = e.target.value + '%';
+        render();
+      });
+      document.getElementById('softness-slider').addEventListener('input', (e) => {
+        state.softness = Number(e.target.value);
+        document.getElementById('prop-softness').textContent = e.target.value + 'px';
+      });
+      document.getElementById('visibility-toggle').addEventListener('change', (e) => {
+        state.visible = e.target.checked;
+        render();
+      });
+
+      document.getElementById('toggle-properties-btn').addEventListener('click', () => {
+        const panel = document.getElementById('properties-panel');
+        panel.classList.toggle('hidden');
+        panel.classList.toggle('flex');
+      });
+
+      document.getElementById('top-save-btn').addEventListener('click', () => {
+        const banner = document.getElementById('workspace-banner');
+        banner.textContent = 'Progress saved';
+        banner.hidden = false;
+      });
+      document.getElementById('panel-apply-btn').addEventListener('click', () => {
+        const banner = document.getElementById('workspace-banner');
+        banner.textContent = 'Wall selection applied';
+        banner.hidden = false;
+      });
+
+      window.addEventListener('resize', syncSize);
+      syncSize();
+    })();
+  </script>
+
+
+</body></html>

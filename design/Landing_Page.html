@@ -1,0 +1,738 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Wall Paint Visualizer — Imagine It. Paint It. See It.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="754ba10e9c025814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84A32',
+        'success': '#2E6B4E',
+        'warning': '#A36414',
+        'light-primary': '#98331D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A32',
+        'light-on-primary-container': '#FFECE9',
+        'light-secondary': '#4E6358',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E8DA',
+        'light-on-secondary-container': '#21342B',
+        'light-tertiary': '#005E69',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007986',
+        'light-on-tertiary-container': '#D0F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#630E00',
+        'dark-primary-container': '#B84A32',
+        'dark-on-primary-container': '#FFECE9',
+        'dark-secondary': '#B5CCBF',
+        'dark-on-secondary': '#21342B',
+        'dark-secondary-container': '#394D43',
+        'dark-on-secondary-container': '#A7BEB1',
+        'dark-tertiary': '#7BD4E2',
+        'dark-on-tertiary': '#00363D',
+        'dark-tertiary-container': '#007986',
+        'dark-on-tertiary-container': '#D0F8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A43C25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm rounded-full pr-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_paint</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface leading-tight" data-design-text-token="title-lg">Smart Wall</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant leading-tight hidden sm:block" data-design-text-token="body-sm">Imagine It. Paint It. See It.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#home" class="font-label text-label-lg text-light-on-surface hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Home</span>
+          </a>
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">How It Works</span>
+          </a>
+          <a href="#explore-colours" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Explore Colours</span>
+          </a>
+          <a href="#features" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Features</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="#login" class="hidden sm:inline-flex items-center justify-center rounded-full px-gutter-md py-gutter-sm font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Login</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#visualizer-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+          <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="lg:hidden border-t border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <a href="#home" class="font-label text-label-lg text-light-on-surface py-gutter-xs" data-design-text-token="label-lg">Home</a>
+        <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">How It Works</a>
+        <a href="#explore-colours" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Explore Colours</a>
+        <a href="#features" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Features</a>
+        <a href="#login" class="font-label text-label-lg text-light-on-surface-variant py-gutter-xs" data-design-text-token="label-lg">Login</a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              See Your Walls in a Whole New Colour.
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+              Upload a photograph of your room, trace your walls with precision, and preview architectural paint shades in natural daylight before buying a single tin.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#visualizer-preview" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">brush</span>
+                <span data-design-text-token="label-lg">Visualize My Room</span>
+              </a>
+              <!-- COMPONENT: button-secondary -->
+              <a href="#explore-colours" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span data-design-text-token="label-lg">Explore Palettes</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Before/After Room Transformation -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-xl overflow-hidden border border-light-outline-variant shadow-md bg-light-surface-container-highest aspect-video">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUutGkio2dXHHdnEIp4TPlw7Cp1mWYuKZ86IsxUG4etCng7r3rmPafEkdBlKFC70HF2oRbiOPrC9qOO84QjO1_EJwklokgUoYZwNE1avIEfHZ3b72lMldw-W0G8Ypj8VAM_Va-APZZpvopzlcMUKbYjA2uyVhO09eh_JkFpoBmDT71CCNRdlkf_UWUoeFS8rXPR2uGDATsN8lw8GXKYPP6VhTKoyKZuPNO5BJFTpDxDYQ3eqxeAsE2I9JYStSG5WXGzA" alt="Modern living room before and after virtual terracotta wall paint transformation" class="w-full h-full object-cover block" data-stitch-original-src="be73a7aeed0aeb0d===../../images/hero_transformation_room.jpg">
+              <!-- Simulated Painted Right Half -->
+              <div class="absolute inset-y-0 right-0 w-1/2 pointer-events-none overflow-hidden" style="background-color: rgba(184, 74, 50, 0.42); mix-blend-mode: multiply;"></div>
+              <div class="absolute inset-y-0 left-1/2 w-0.5 bg-light-surface-container-lowest shadow-sm pointer-events-none"></div>
+              <div class="absolute top-gutter-md inset-x-gutter-md flex items-center justify-between pointer-events-none">
+                <span class="rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Original Room</span>
+                <span class="rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Sunlit Terracotta</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="bg-light-surface-container-low py-section border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Three calm steps from photo to finished room
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              No guesswork or wasted sample pots. Test every shade under your room&#39;s actual lighting.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Step 1 -->
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-1">
+              <div class="w-12 h-12 rounded-full bg-light-surface-variant text-light-on-surface-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">add_a_photo</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Upload Your Room</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Take a daylight photograph of your living room, bedroom, or hallway and open it directly in the studio.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-1">
+              <div class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pentagon</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Select Your Walls</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Outline sharp architectural corners with the Polygon tool or glide over surfaces with the soft Brush.
+                </p>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-md transition-transform duration-surface-enter hover:-translate-y-1">
+              <div class="w-12 h-12 rounded-full bg-light-surface-container text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">palette</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Explore Your Colours</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Apply curated shades, adjust opacity and finish sheen, and compare before-and-after results side by side.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Visualizer Preview -->
+      <section id="visualizer-preview" class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm max-w-xl">
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Try the interactive wall preview
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Click a paint swatch below and drag the comparison handle across the room.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Shade:</span>
+              <span id="preview-shade-label" class="font-mono text-mono-sm text-light-on-surface bg-light-surface-container px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant" data-design-text-token="mono-sm">Sage Mist · #82917B</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <!-- Large Room Comparison Canvas -->
+            <div class="lg:col-span-9">
+              <div id="preview-stage" class="relative w-full aspect-video rounded-xl overflow-hidden border border-light-outline-variant shadow-md bg-light-surface-container-highest select-none">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVTE3uevdbORT0gL4EwM_74B4mSkqWn9p67nPeqI4LCeeWWRAZxX5r0cbCEbETwQUBkXElcjN0su2Ptc47YYAje1lDZwlLU5pnaRQZJvUamqYr1-J8hkzNGs_r7FraOoodkuXKjXH0pe_il_zkyk8sDBa-U-0WIGy2dLL7ZEMbM1JlN8rL2uI3GiaU8Yy7UznuR7pIRkYSiGcLm_1sk79n7VVqQ9CFCj1DLorP0GODREfywLBEUJ0uH-s" alt="Living room interactive wall paint preview" class="w-full h-full object-cover block pointer-events-none" data-stitch-original-src="6929b4a5b8b752e8===../../images/room_living_warm.jpg">
+                <!-- Painted Overlay clipped by slider -->
+                <div id="preview-paint-layer" class="absolute inset-0 pointer-events-none" style="background-color: #82917B; opacity: 0.55; mix-blend-mode: multiply; clip-path: inset(0 0 0 48%);"></div>
+                <!-- Divider -->
+                <div id="preview-divider" class="absolute inset-y-0 z-10 pointer-events-none" style="left: 48%;">
+                  <div class="w-0.5 h-full bg-light-surface-container-lowest shadow-sm"></div>
+                  <button id="preview-handle" type="button" aria-label="Drag to compare before and after paint" class="pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-md flex items-center justify-center cursor-ew-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">drag_indicator</span>
+                  </button>
+                </div>
+                <div class="absolute top-gutter-md inset-x-gutter-md flex items-center justify-between pointer-events-none">
+                  <span class="rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm" data-design-text-token="label-sm">Before</span>
+                  <span class="rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm" data-design-text-token="label-sm">After</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Swatch & Opacity Controls -->
+            <div class="lg:col-span-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Paint Swatches</span>
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <button type="button" data-preview-hex="#82917B" data-preview-name="Sage Mist" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border-2 border-light-primary bg-light-surface-container-low text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #82917B;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Sage Mist</span>
+                  </button>
+                  <button type="button" data-preview-hex="#B87558" data-preview-name="Terracotta" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border border-light-outline-variant hover:border-light-primary text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #B87558;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Terracotta</span>
+                  </button>
+                  <button type="button" data-preview-hex="#DDD5C7" data-preview-name="Warm Sand" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border border-light-outline-variant hover:border-light-primary text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #DDD5C7;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Warm Sand</span>
+                  </button>
+                  <button type="button" data-preview-hex="#4A5D6E" data-preview-name="Slate Blue" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border border-light-outline-variant hover:border-light-primary text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #4A5D6E;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Slate Blue</span>
+                  </button>
+                  <button type="button" data-preview-hex="#6E7855" data-preview-name="Olive Grove" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border border-light-outline-variant hover:border-light-primary text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #6E7855;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Olive Grove</span>
+                  </button>
+                  <button type="button" data-preview-hex="#5C4033" data-preview-name="Espresso" class="preview-swatch-btn flex items-center gap-gutter-sm p-gutter-xs rounded-md border border-light-outline-variant hover:border-light-primary text-left">
+                    <span class="w-7 h-7 rounded-sm border border-light-outline-variant shrink-0" style="background-color: #5C4033;"></span>
+                    <span class="font-body text-body-sm text-light-on-surface truncate" data-design-text-token="body-sm">Espresso</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- COMPONENT: slider-continuous -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Opacity</span>
+                  <span id="preview-opacity-val" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">55%</span>
+                </div>
+                <input id="preview-opacity-slider" type="range" min="15" max="85" value="55" class="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer">
+              </label>
+
+              <a href="#cta-section" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-md transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-md">Open Full Studio</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore Colour Palettes -->
+      <section id="explore-colours" class="bg-light-surface-container-low py-section border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Explore curated colour palettes
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Browse architectural shades organized by mood, undertone, and natural light response.
+            </p>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Colour categories">
+            <button type="button" role="tab" aria-selected="true" data-cat="neutrals" class="cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Neutrals</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="blues" class="cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Blues</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="greens" class="cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Greens</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="earthy" class="cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Earthy Tones</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-cat="bold" class="cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Bold Colours</span>
+            </button>
+          </div>
+
+          <!-- Swatch Grid -->
+          <div id="palette-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md">
+            <!-- Populated cleanly on load & updated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Design Inspiration Gallery -->
+      <section id="inspiration" class="bg-light-surface py-section">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Design inspiration gallery
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Real-world colour combinations across living rooms, serene bedrooms, and contemporary studies.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPV7OxOQ-Zqq6-ZyECwAbDEuBKN3c8NiMlSqgXUm2t6LVJuNUNFCtKugcF9Jmc6PvXPrKybx4t8PJX79s21xKPPh36gw-7th5nwh1408fb-4AAu6z7ZwcrU2DZoMMExEOBAEJhOBbPIjCNayjF3kTHFZTV6g63Z3k2H6wNMwGCjgQsVc3Cvu0OmMokaZvyX9DpB3Xng5zzQmj5vv4xLb7rK73LYFxEbDkCFH6A5a96UwzhvjdMGgWtOeGmGMU" alt="Contemporary living room with Sage Mist walls" class="w-full h-56 object-cover" data-stitch-original-src="5718621f93069fe0===../../images/gallery_sage_living.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Sage &amp; Oak Living Room</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sage Mist (#82917B) + Warm Ivory (#F8F6F1)</p>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-gdcOk6v_ydAk6SYx6zn32b66q09o3UMUhUlzZ88Ayi8RuPgv0NZ0eoiCktXAXv0q8DHJUi1oewRgDPFf9HuEb5Fp4kIipkYwLza2qfBNqXkrMN0P8ubjerpgP4HYL9xCK3QRkPlO7rnZutBc9g6wnf8RYCjrs9BS6WtFG4m9PJYv4M4FrM_OhkhplOzD6Hk27wPTJO78CEUM8YPDmU9HzkVmsjnFY2iNUsKKfOu7jC5GpGY1cqJvlWRaXbK5jn8ZXM0" alt="Minimalist lounge with Terracotta accent wall" class="w-full h-56 object-cover" data-stitch-original-src="97e159b7bcbfe517===../../images/gallery_terracotta_accent.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Terracotta Accent Lounge</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Terracotta Clay (#B87558) + Soft Beige (#EEEAE2)</p>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCT13fCqCw3ujDDg-Wy8dBtWNKWIO3bW2U1z3uNE93Xm4gQ5aHRibfABo_C12Wcaue06xbvICvMTf4vMmt8LqfrVOFhLqYrhleieX57LnUiNHZT9X6-tyPITCeFDemMndcHi361UrWKWa7fYURAGWzn8reXbg_PWja7gvvS_C_BsceK4y_Rlpntb3MDgzhGVo1Uvex6dSevDbqdbIxHzzd63QkXVSk3ZKCQHgUM2stGmb6e-mXlDDtbcaHq" alt="Serene bedroom with Warm Linen walls" class="w-full h-56 object-cover" data-stitch-original-src="a09a2f839c9819c5===../../images/room_bedroom_calm.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Calm Linen Bedroom</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Warm Linen (#E5DDD0) + Sand Drift (#D4C8B8)</p>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiGTRYmCXt93pFDKOLf7ifW5-Nau20-fiam63rg4H3DFeJPmL287Srpgtc79q4JulSvE3FO8x-xSWfwV5df4kvqNUFv5nz8V_L672g6GwuvJBDJgegqF9UqRgLaF3XGEreaZ3XhEPdh1osh-uaZzqkQ8XXyRiEE8THGqQSHXcWlBTQSbFgYM_TiNRqwZDbjurCfP9brizWEy5snq1Jskh8nAN9a_ZWQ0ShakBVo6rEwQKWfRWstDl-k9G3tw" alt="Home study with deep Slate Blue paneled wall" class="w-full h-56 object-cover" data-stitch-original-src="5bdc91f8edd28fb1===../../images/gallery_slate_study.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Slate Panelled Study</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nordic Slate (#4A5D6E) + Brass Trim</p>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrACYiNab6Hv4rYXenokVz4MxW5J1B5Cgcsza89LztjXdg9rxHZqYApgg3Y1ndqfKkDSm56inuDbsYfluo3wxPigVh7XxvrOkVAfki0VU47_IjSs0ak13M0cETl1dzxHda9qOgs5ECORlIijABqAKLpfSFvvLsWvbi9mkTjpKEdSrjYS7MaAwUJdpPIpJPLPuiBYcNMz_37ou8KMWGRU7hQPrbiS9FE3H7XzF9ahKvpoqKZlgMUg7jAfFzcs" alt="Nordic dining room with Alabaster plaster walls" class="w-full h-56 object-cover" data-stitch-original-src="86ef6d5ac6c32074===../../images/room_dining_nordic.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Nordic Plaster Dining</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Alabaster Chalk (#F3EFE6) + Walnut</p>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden shadow-sm flex flex-col h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVTE3uevdbORT0gL4EwM_74B4mSkqWn9p67nPeqI4LCeeWWRAZxX5r0cbCEbETwQUBkXElcjN0su2Ptc47YYAje1lDZwlLU5pnaRQZJvUamqYr1-J8hkzNGs_r7FraOoodkuXKjXH0pe_il_zkyk8sDBa-U-0WIGy2dLL7ZEMbM1JlN8rL2uI3GiaU8Yy7UznuR7pIRkYSiGcLm_1sk79n7VVqQ9CFCj1DLorP0GODREfywLBEUJ0uH-s" alt="Sunlit open living room with soft neutral walls" class="w-full h-56 object-cover" data-stitch-original-src="6929b4a5b8b752e8===../../images/room_living_warm.jpg">
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Morning Light Sanctuary</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Oatmeal Mist (#EAE4D8) + Travertine</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Features -->
+      <section id="features" class="bg-light-surface-container-low py-section border-y border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+              Built for precision interior decisions
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant" data-design-text-token="body-lg">
+              Every tool in Smart Wall Paint Visualizer helps homeowners and designers test colour with confidence.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">draw</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Manual Wall Selection</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Combine freehand Brush strokes and crisp Polygon corners to isolate walls around furniture and trim.</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">wb_sunny</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Realistic Colour Application</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Preserves natural room shadows, window highlights, and plaster texture rather than flat digital fills.</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">opacity</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Opacity Adjustment</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fine-tune paint intensity and sheen from sheer mineral limewash to rich matte coverage.</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">layers</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dual-Tone Designs</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Test accent walls, dado rails, and complementary two-tone room schemes in one view.</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">bookmarks</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Saved Projects</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Organize room iterations in your personal dashboard to revisit and compare with family or clients.</p>
+            </article>
+
+            <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-light-primary" aria-hidden="true">download</span>
+              <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Downloadable Previews</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Export clean high-resolution renders with shade codes ready for your paint store or decorator.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to Action -->
+      <section id="cta-section" class="bg-light-surface py-section">
+        <div class="max-w-4xl mx-auto px-gutter-md sm:px-gutter-lg text-center flex flex-col items-center gap-gutter-lg">
+          <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Your Dream Room Starts With the Right Colour.
+          </h2>
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-xl text-pretty" data-design-text-token="body-lg">
+            Imagine It. Paint It. See It. Start visualizing your own space in minutes.
+          </p>
+          <a href="#visualizer-preview" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+            <span data-design-text-token="label-lg">Start Visualizing</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface-container-low border-t border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_paint</span>
+            </span>
+            <div>
+              <div class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Smart Wall Paint Visualizer</div>
+              <div class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Imagine It. Paint It. See It.</div>
+            </div>
+          </div>
+
+          <nav aria-label="Footer navigation" class="flex flex-wrap items-center gap-gutter-lg">
+            <a href="#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">How It Works</a>
+            <a href="#explore-colours" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Explore Colours</a>
+            <a href="#features" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Features</a>
+            <a href="#about" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">About</a>
+            <a href="#contact" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Contact</a>
+            <a href="#privacy" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="body-sm">Privacy Policy</a>
+          </nav>
+        </div>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface-variant max-w-2xl" data-design-text-token="body-sm">
+            Disclaimer: Virtual paint previews are for planning purposes. Actual paint results may vary depending on natural and artificial lighting, screen calibration, and wall surface texture.
+          </p>
+          <span class="font-body text-body-sm text-light-on-surface-variant shrink-0" data-design-text-token="body-sm">© 2026 Smart Wall</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mobile menu toggle
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.hidden;
+        mobileMenu.hidden = !isHidden;
+        menuBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      // Interactive Visualizer Preview
+      const stage = document.getElementById('preview-stage');
+      const paintLayer = document.getElementById('preview-paint-layer');
+      const divider = document.getElementById('preview-divider');
+      const handle = document.getElementById('preview-handle');
+      const shadeLabel = document.getElementById('preview-shade-label');
+      const opacitySlider = document.getElementById('preview-opacity-slider');
+      const opacityVal = document.getElementById('preview-opacity-val');
+
+      let dragging = false;
+      function updateSplit(pct) {
+        const clamped = Math.max(8, Math.min(92, pct));
+        divider.style.left = clamped + '%';
+        paintLayer.style.clipPath = `inset(0 0 0 ${clamped}%)`;
+      }
+
+      handle.addEventListener('mousedown', () => { dragging = true; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const rect = stage.getBoundingClientRect();
+        updateSplit(((e.clientX - rect.left) / rect.width) * 100);
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+
+      document.querySelectorAll('.preview-swatch-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preview-swatch-btn').forEach((b) => {
+            b.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            b.classList.add('border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('border', 'border-light-outline-variant');
+          btn.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+          paintLayer.style.backgroundColor = btn.dataset.previewHex;
+          shadeLabel.textContent = btn.dataset.previewName + ' · ' + btn.dataset.previewHex;
+        });
+      });
+
+      opacitySlider.addEventListener('input', (e) => {
+        paintLayer.style.opacity = Number(e.target.value) / 100;
+        opacityVal.textContent = e.target.value + '%';
+      });
+
+      // Explore Colour Palettes Data & Filtering
+      const palettes = {
+        neutrals: [
+          { name: 'Warm Ivory', hex: '#F8F6F1' },
+          { name: 'Soft Beige', hex: '#EEEAE2' },
+          { name: 'Oatmeal Mist', hex: '#DDD5C7' },
+          { name: 'Travertine', hex: '#CBBFA9' },
+          { name: 'Stone Taupe', hex: '#9E9384' }
+        ],
+        blues: [
+          { name: 'Nordic Slate', hex: '#4A5D6E' },
+          { name: 'Misty Fjord', hex: '#7A90A0' },
+          { name: 'Harbour Blue', hex: '#374B5E' },
+          { name: 'Chalk Sky', hex: '#B8C7D1' },
+          { name: 'Midnight Ink', hex: '#263442' }
+        ],
+        greens: [
+          { name: 'Sage Mist', hex: '#82917B' },
+          { name: 'Deep Forest', hex: '#3D5245' },
+          { name: 'Olive Grove', hex: '#6E7855' },
+          { name: 'Eucalyptus', hex: '#A5B5A0' },
+          { name: 'Moss Stone', hex: '#556352' }
+        ],
+        earthy: [
+          { name: 'Terracotta Clay', hex: '#B87558' },
+          { name: 'Sunlit Ochre', hex: '#C68B59' },
+          { name: 'Raw Sienna', hex: '#9E5338' },
+          { name: 'Blush Plaster', hex: '#D9A79C' },
+          { name: 'Espresso Umber', hex: '#5C4033' }
+        ],
+        bold: [
+          { name: 'Burnt Vermilion', hex: '#98331D' },
+          { name: 'Charcoal Ink', hex: '#292B29' },
+          { name: 'Deep Mulberry', hex: '#5E3342' },
+          { name: 'Antique Brass', hex: '#9A6B2F' },
+          { name: 'Teal Velvet', hex: '#1F565E' }
+        ]
+      };
+
+      const grid = document.getElementById('palette-cards-grid');
+      function renderPalette(cat) {
+        const items = palettes[cat] || palettes.neutrals;
+        grid.innerHTML = items.map((item) => `
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm shadow-sm flex flex-col gap-gutter-sm transition-transform duration-state-change hover:-translate-y-0.5">
+            <div class="w-full h-24 rounded-md border border-light-outline-variant" style="background-color: ${item.hex};"></div>
+            <div class="px-gutter-xs pb-gutter-xs flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">${item.name}</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${item.hex}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.cat-tab').forEach((t) => {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'cat-tab rounded-full px-gutter-lg py-gutter-sm font-label text-label-md bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          renderPalette(tab.dataset.cat);
+        });
+      });
+
+      renderPalette('neutrals');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Smart Wall Paint Visualizer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="754ba10e9c025814===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84A32',
+        'success': '#2E6B4E',
+        'warning': '#A36414',
+        'light-primary': '#98331D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A32',
+        'light-on-primary-container': '#FFECE9',
+        'light-secondary': '#4E6358',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E8DA',
+        'light-on-secondary-container': '#21342B',
+        'light-tertiary': '#005E69',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007986',
+        'light-on-tertiary-container': '#D0F8FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FBDCD5',
+        'light-on-surface-variant': '#57423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DEC0B9',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#630E00',
+        'dark-primary-container': '#B84A32',
+        'dark-on-primary-container': '#FFECE9',
+        'dark-secondary': '#B5CCBF',
+        'dark-on-secondary': '#21342B',
+        'dark-secondary-container': '#394D43',
+        'dark-on-secondary-container': '#A7BEB1',
+        'dark-tertiary': '#7BD4E2',
+        'dark-on-tertiary': '#00363D',
+        'dark-tertiary-container': '#007986',
+        'dark-on-tertiary-container': '#D0F8FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#3A3936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423D',
+        'dark-on-surface-variant': '#DEC0B9',
+        'dark-outline': '#A68B85',
+        'dark-outline-variant': '#57423D',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A43C25',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-[45%_55%]">
+
+    <!-- Left Section (45%): Editorial Room Photography -->
+    <aside class="relative min-h-[300px] lg:min-h-screen overflow-hidden bg-dark-surface flex flex-col justify-between p-gutter-lg sm:p-gutter-xl">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPV7OxOQ-Zqq6-ZyECwAbDEuBKN3c8NiMlSqgXUm2t6LVJuNUNFCtKugcF9Jmc6PvXPrKybx4t8PJX79s21xKPPh36gw-7th5nwh1408fb-4AAu6z7ZwcrU2DZoMMExEOBAEJhOBbPIjCNayjF3kTHFZTV6g63Z3k2H6wNMwGCjgQsVc3Cvu0OmMokaZvyX9DpB3Xng5zzQmj5vv4xLb7rK73LYFxEbDkCFH6A5a96UwzhvjdMGgWtOeGmGMU" alt="Modern living room with sage green painted walls and natural daylight" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="5718621f93069fe0===../../images/gallery_sage_living.jpg">
+      <!-- Subtle dark scrim for text readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/75"></div>
+
+      <!-- Top Brand Logo -->
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">format_paint</span>
+        </span>
+        <span class="font-headline text-title-lg text-dark-on-background" data-design-text-token="title-lg">Smart Wall Paint Visualizer</span>
+      </div>
+
+      <!-- Bottom Editorial Copy -->
+      <div class="relative z-10 flex flex-col gap-gutter-md max-w-md pt-gutter-xl">
+        <h1 class="font-display text-headline-lg-mobile lg:text-headline-lg text-dark-on-background text-balance" data-design-text-token="headline-lg">
+          Welcome Back to Your Creative Space.
+        </h1>
+        <p class="font-body text-body-lg text-dark-on-surface text-pretty" data-design-text-token="body-lg">
+          Continue exploring colours and transforming your room into something beautiful.
+        </p>
+        <p class="font-label text-label-md text-dark-primary pt-gutter-xs" data-design-text-token="label-md">
+          Imagine It. Paint It. See It.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Section (55%): Login Form -->
+    <main class="bg-light-surface flex flex-col justify-center px-gutter-md sm:px-gutter-xl py-gutter-xl">
+      <div class="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
+
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Welcome Back
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Log in to continue your design journey.
+          </p>
+        </header>
+
+        <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+          <!-- Email Input -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+              Email Address
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="elena@atelierstudio.com" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+            </div>
+            <p id="login-email-error" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+              Please enter a valid email address.
+            </p>
+          </div>
+
+          <!-- Password Input -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+              Password
+            </label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">lock</span>
+              <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-11 pr-11 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20">
+              <button type="button" id="toggle-login-password" aria-label="Show password" class="absolute right-gutter-sm w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="login-password-error" hidden class="font-body text-body-sm text-light-error" data-design-text-token="body-sm">
+              Password must be at least 6 characters.
+            </p>
+          </div>
+
+          <!-- Remember Me & Forgot Password -->
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input type="checkbox" name="remember" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Remember Me</span>
+            </label>
+            <a href="#forgot-password" class="font-label text-label-md text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+              <span data-design-text-token="label-md">Forgot Password?</span>
+            </a>
+          </div>
+
+          <!-- Primary Login Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 mt-gutter-xs">
+            <span data-design-text-token="label-lg">Login</span>
+          </button>
+
+          <p id="login-success-msg" hidden class="rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-sm text-center" data-design-text-token="body-sm">
+            Welcome back! Redirecting to your Visualizer Studio...
+          </p>
+        </form>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">OR</span>
+          <div class="flex-1 h-px bg-light-outline-variant"></div>
+        </div>
+
+        <!-- Continue with Google -->
+        <!-- COMPONENT: button-secondary -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"></path>
+            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"></path>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"></path>
+          </svg>
+          <span data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <!-- Bottom Switch Link -->
+        <p class="font-body text-body-md text-light-on-surface-variant text-center" data-design-text-token="body-md">
+          Don&#39;t have an account?
+          <a href="../signup/SignUp.html" class="font-label text-label-lg text-light-primary hover:underline ml-gutter-xs" data-design-text-token="label-lg">Create one.</a>
+        </p>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const pwInput = document.getElementById('login-password');
+      const pwToggle = document.getElementById('toggle-login-password');
+      pwToggle.addEventListener('click', () => {
+        const isPw = pwInput.type === 'password';
+        pwInput.type = isPw ? 'text' : 'password';
+        pwToggle.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        pwToggle.querySelector('span').textContent = isPw ? 'visibility_off' : 'visibility';
+      });
+
+      const form = document.getElementById('login-form');
+      const emailInput = document.getElementById('login-email');
+      const emailErr = document.getElementById('login-email-error');
+      const pwErr = document.getElementById('login-password-error');
+      const successMsg = document.getElementById('login-success-msg');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valid = true;
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailErr.hidden = emailValid;
+        emailInput.classList.toggle('border-light-error', !emailValid);
+        if (!emailValid) valid = false;
+
+        const pwValid = pwInput.value.length >= 6;
+        pwErr.hidden = pwValid;
+        pwInput.classList.toggle('border-light-error', !pwValid);
+        if (!pwValid) valid = false;
+
+        successMsg.hidden = !valid;
+      });
+    })();
+  </script>
+
+
+</body></html>
