@@ -187,6 +187,18 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Hide main browser viewport scrollbar globally while preserving scrolling */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
 .wall-mask-region {
   clip-path: polygon(30.5% 5.5%, 73% 5.5%, 73% 55%, 30.5% 55%);
 }
