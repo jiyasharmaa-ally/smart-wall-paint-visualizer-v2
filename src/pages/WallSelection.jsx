@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   PaintRoller,
   ArrowLeft,
@@ -20,6 +21,7 @@ import {
   CloudCheck,
 } from 'lucide-react';
 import { useApp, ROUTES } from '../context/AppContext.jsx';
+import { ARCHITECTURAL_EASE } from '../components/MotionPrimitives.jsx';
 
 const TOOL_NAMES = {
   brush: 'Brush Selection',
@@ -29,12 +31,14 @@ const TOOL_NAMES = {
 
 export function WallSelection() {
   const { navigate, activeProject } = useApp();
+  const prefersReducedMotion = useReducedMotion();
   const canvasRef = useRef(null);
   const maskCanvasRef = useRef(null);
   const viewportRef = useRef(null);
   const historyRef = useRef([]);
   const historyIndexRef = useRef(-1);
   const isDrawingRef = useRef(false);
+  const bannerTimerRef = useRef(null);
 
   const [tool, setTool] = useState('brush');
   const [brushSize, setBrushSize] = useState(28);
@@ -48,8 +52,17 @@ export function WallSelection() {
   const [bannerMsg, setBannerMsg] = useState('');
 
   const showBanner = useCallback((msg) => {
+    if (bannerTimerRef.current) clearTimeout(bannerTimerRef.current);
     setBannerMsg(msg);
-    setTimeout(() => setBannerMsg((cur) => (cur === msg ? '' : cur)), 2600);
+    bannerTimerRef.current = setTimeout(() => {
+      setBannerMsg((cur) => (cur === msg ? '' : cur));
+    }, 2600);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (bannerTimerRef.current) clearTimeout(bannerTimerRef.current);
+    };
   }, []);
 
   const renderCanvas = useCallback(
@@ -61,7 +74,7 @@ export function WallSelection() {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
-      if (!overrideVisible) return;
+      void overrideVisible;
 
       ctx.save();
       ctx.globalAlpha = overrideOpacity / 100;
@@ -228,6 +241,7 @@ export function WallSelection() {
     setHasSelection(true);
     pushHistory();
     renderCanvas(visible, opacity, [], true, tool);
+    showBanner('Polygon wall selection added');
   };
 
   const handleClear = () => {
@@ -246,6 +260,7 @@ export function WallSelection() {
     historyIndexRef.current -= 1;
     maskCanvas.getContext('2d').putImageData(historyRef.current[historyIndexRef.current], 0, 0);
     renderCanvas();
+    showBanner('Undid last edit');
   };
 
   const handleRedo = () => {
@@ -254,6 +269,7 @@ export function WallSelection() {
     historyIndexRef.current += 1;
     maskCanvas.getContext('2d').putImageData(historyRef.current[historyIndexRef.current], 0, 0);
     renderCanvas();
+    showBanner('Redid edit');
   };
 
   const adjustZoom = (next) => {
@@ -310,8 +326,11 @@ export function WallSelection() {
 
           <button
             type="button"
-            onClick={seedMainWall}
-            className="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md hover:bg-light-surface-container"
+            onClick={() => {
+              seedMainWall();
+              showBanner('Selection reset to main wall');
+            }}
+            className="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-md transition-colors duration-150 hover:bg-light-surface-container active:scale-[0.98]"
           >
             Reset Selection
           </button>
@@ -363,11 +382,20 @@ export function WallSelection() {
           </li>
         </ol>
 
-        {bannerMsg && (
-          <div className="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm">
-            {bannerMsg}
-          </div>
-        )}
+        <AnimatePresence mode="wait">
+          {bannerMsg && (
+            <motion.div
+              key={bannerMsg}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+              className="rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-sm"
+            >
+              {bannerMsg}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Main 3-Column Editing Workspace */}
@@ -391,13 +419,21 @@ export function WallSelection() {
                 aria-pressed={active}
                 title={item.label}
                 onClick={() => setTool(item.id)}
-                className={
+                className={`relative w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                   active
-                    ? 'w-11 h-11 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0 transition-colors duration-state-change'
-                    : 'w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container'
-                }
+                    ? 'text-light-on-primary'
+                    : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container'
+                }`}
               >
-                <Icon className="w-5 h-5" aria-hidden="true" />
+                {active && (
+                  <motion.span
+                    layoutId="wall-active-tool-pill"
+                    transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-light-primary shadow-sm"
+                  />
+                )}
+                <Icon className="relative z-10 w-5 h-5" aria-hidden="true" />
               </button>
             );
           })}
@@ -409,7 +445,7 @@ export function WallSelection() {
             onClick={handleUndo}
             title="Undo"
             aria-label="Undo"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-surface-container active:scale-95"
           >
             <Undo2 className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -418,7 +454,7 @@ export function WallSelection() {
             onClick={handleRedo}
             title="Redo"
             aria-label="Redo"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-surface-container active:scale-95"
           >
             <Redo2 className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -427,7 +463,7 @@ export function WallSelection() {
             onClick={handleClear}
             title="Clear Selection"
             aria-label="Clear Selection"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-error-container hover:text-light-on-error-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-error-container hover:text-light-on-error-container active:scale-95"
           >
             <Trash2 className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -439,7 +475,7 @@ export function WallSelection() {
             onClick={() => adjustZoom(zoom + 0.15)}
             title="Zoom In"
             aria-label="Zoom In"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-surface-container active:scale-95"
           >
             <ZoomIn className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -448,7 +484,7 @@ export function WallSelection() {
             onClick={() => adjustZoom(zoom - 0.15)}
             title="Zoom Out"
             aria-label="Zoom Out"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-surface-container active:scale-95"
           >
             <ZoomOut className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -457,7 +493,7 @@ export function WallSelection() {
             onClick={() => adjustZoom(1)}
             title="Fit to Screen"
             aria-label="Fit to Screen"
-            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 hover:bg-light-surface-container"
+            className="w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant flex items-center justify-center shrink-0 transition-[background-color,color,transform] duration-150 hover:bg-light-surface-container active:scale-95"
           >
             <Maximize className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -484,45 +520,70 @@ export function WallSelection() {
               <canvas
                 ref={canvasRef}
                 onMouseDown={handleMouseDown}
-                className="absolute inset-0 w-full h-full cursor-crosshair"
+                className={`absolute inset-0 w-full h-full cursor-crosshair transition-opacity duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  visible ? 'opacity-100' : 'opacity-0'
+                }`}
               />
             </div>
 
             <div className="absolute top-gutter-sm left-gutter-sm z-10 flex items-center gap-gutter-xs pointer-events-none">
-              <span className="rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm">
+              <span
+                className={`rounded-full bg-light-surface-container-lowest/95 text-light-on-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm shadow-sm transition-opacity duration-200 ${
+                  hasSelection ? 'opacity-100' : 'opacity-65'
+                }`}
+              >
                 Main Wall Selected · Furniture &amp; Trim Excluded
               </span>
             </div>
 
-            {polyPoints.length >= 3 && (
-              <button
-                type="button"
-                onClick={handleCompletePolygon}
-                className="absolute bottom-gutter-md right-gutter-md z-20 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shadow-md"
-              >
-                Complete Polygon
-              </button>
-            )}
+            <AnimatePresence>
+              {polyPoints.length >= 3 && (
+                <motion.button
+                  key="complete-polygon-btn"
+                  type="button"
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                  onClick={handleCompletePolygon}
+                  className="absolute bottom-gutter-md right-gutter-md z-20 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shadow-md transition-colors hover:bg-light-primary-container"
+                >
+                  Complete Polygon
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
 
-          {!hasSelection && (
-            <div className="w-full max-w-4xl rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
-              <div className="flex items-center gap-gutter-sm">
-                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="font-body text-body-sm">
-                  No wall area is currently selected. Use Brush or Polygon to mark a wall, or click
-                  Reset Selection.
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={seedMainWall}
-                className="rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm shrink-0"
+          <AnimatePresence>
+            {!hasSelection && (
+              <motion.div
+                key="empty-selection-warning"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                className="w-full max-w-4xl rounded-md bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md"
               >
-                Restore Wall
-              </button>
-            </div>
-          )}
+                <div className="flex items-center gap-gutter-sm">
+                  <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="font-body text-body-sm">
+                    No wall area is currently selected. Use Brush or Polygon to mark a wall, or click
+                    Reset Selection.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    seedMainWall();
+                    showBanner('Selection reset to main wall');
+                  }}
+                  className="rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-sm shrink-0 transition-colors hover:bg-light-surface-container"
+                >
+                  Restore Wall
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         {/* Right Properties Panel */}
@@ -542,9 +603,18 @@ export function WallSelection() {
                 <span className="font-label text-label-md text-light-on-surface-variant">
                   Active Tool
                 </span>
-                <span className="font-label text-label-md text-light-primary">
-                  {TOOL_NAMES[tool]}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={tool}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                    transition={{ duration: 0.15, ease: ARCHITECTURAL_EASE }}
+                    className="font-label text-label-md text-light-primary"
+                  >
+                    {TOOL_NAMES[tool]}
+                  </motion.span>
+                </AnimatePresence>
               </div>
 
               <label className="flex flex-col gap-gutter-xs">
@@ -560,7 +630,7 @@ export function WallSelection() {
                   max="64"
                   value={brushSize}
                   onChange={(e) => setBrushSize(Number(e.target.value))}
-                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer"
+                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer transition-shadow duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/35 focus-visible:ring-offset-1"
                 />
               </label>
 
@@ -579,7 +649,7 @@ export function WallSelection() {
                   max="85"
                   value={opacity}
                   onChange={(e) => setOpacity(Number(e.target.value))}
-                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer"
+                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-primary cursor-pointer transition-shadow duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/35 focus-visible:ring-offset-1"
                 />
               </label>
 
@@ -598,7 +668,7 @@ export function WallSelection() {
                   max="10"
                   value={softness}
                   onChange={(e) => setSoftness(Number(e.target.value))}
-                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-secondary cursor-pointer"
+                  className="w-full h-2 rounded-full bg-light-surface-container-highest accent-light-secondary cursor-pointer transition-shadow duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary/35 focus-visible:ring-offset-1"
                 />
               </label>
             </div>
@@ -609,17 +679,37 @@ export function WallSelection() {
               </h3>
               <div className="flex items-center justify-between">
                 <span className="font-body text-body-sm text-light-on-surface-variant">Status</span>
-                <span className="font-label text-label-sm text-light-secondary">
-                  {hasSelection ? 'Ready' : 'Empty'}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={hasSelection ? 'ready' : 'empty'}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -2 }}
+                    transition={{ duration: 0.15, ease: ARCHITECTURAL_EASE }}
+                    className={`font-label text-label-sm transition-colors ${
+                      hasSelection ? 'text-light-secondary' : 'text-light-error'
+                    }`}
+                  >
+                    {hasSelection ? 'Ready' : 'Empty'}
+                  </motion.span>
+                </AnimatePresence>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-body text-body-sm text-light-on-surface-variant">
                   Selected Walls
                 </span>
-                <span className="font-mono text-mono-sm text-light-on-surface tabular-nums">
-                  {hasSelection ? '1' : '0'}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={hasSelection ? '1' : '0'}
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -2 }}
+                    transition={{ duration: 0.15, ease: ARCHITECTURAL_EASE }}
+                    className="font-mono text-mono-sm text-light-on-surface tabular-nums"
+                  >
+                    {hasSelection ? '1' : '0'}
+                  </motion.span>
+                </AnimatePresence>
               </div>
               <label className="flex items-center justify-between pt-gutter-xs cursor-pointer">
                 <span className="font-body text-body-sm text-light-on-surface">
@@ -629,7 +719,7 @@ export function WallSelection() {
                   type="checkbox"
                   checked={visible}
                   onChange={(e) => setVisible(e.target.checked)}
-                  className="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary"
+                  className="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary accent-light-primary cursor-pointer transition-colors duration-150 focus:ring-light-primary"
                 />
               </label>
             </div>

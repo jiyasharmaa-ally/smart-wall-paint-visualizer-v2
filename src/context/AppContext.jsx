@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import {
   IMAGES,
   INITIAL_PROJECTS,
@@ -33,6 +33,7 @@ function readRouteFromHash() {
 
 export function AppProvider({ children }) {
   const [route, setRoute] = useState(readRouteFromHash);
+  const pendingAnchorRef = useRef(false);
   const [user, setUser] = useState({
     name: 'Elena Vance',
     email: 'elena@atelierstudio.com',
@@ -102,22 +103,25 @@ export function AppProvider({ children }) {
   }, []);
 
   const navigate = useCallback((nextRoute, anchorId = null) => {
+    const isSameRoute = nextRoute === route;
+    pendingAnchorRef.current = Boolean(anchorId);
     setRoute(nextRoute);
     const nextHash = `#/${nextRoute}`;
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     }
     if (anchorId) {
+      const delay = isSameRoute ? 40 : 300;
       requestAnimationFrame(() => {
         setTimeout(() => {
           const el = document.getElementById(anchorId);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 60);
+        }, delay);
       });
-    } else {
+    } else if (isSameRoute) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, []);
+  }, [route]);
 
   const saveCurrentDesign = useCallback((overrides = {}) => {
     const name = overrides.name || activeProject.name || 'Untitled Room';
@@ -154,6 +158,7 @@ export function AppProvider({ children }) {
   const value = {
     route,
     navigate,
+    pendingAnchorRef,
     user,
     setUser,
     activeProject,

@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   Palette,
   Undo2,
@@ -21,6 +22,7 @@ import {
 import { useApp, ROUTES } from '../context/AppContext.jsx';
 import { STUDIO_SWATCHES, ROOM_PRESETS } from '../data/mockData.js';
 import { ToastBanner } from '../components/ToastBanner.jsx';
+import { ARCHITECTURAL_EASE } from '../components/MotionPrimitives.jsx';
 
 const SHEEN_LEVELS = ['Matte', 'Eggshell', 'Satin', 'Gloss'];
 
@@ -44,6 +46,7 @@ const PATTERNS = [
 
 export default function VisualizerStudio() {
   const { navigate, user, activeProject, setActiveProject, saveCurrentDesign } = useApp();
+  const prefersReducedMotion = useReducedMotion();
 
   const [roomImage, setRoomImage] = useState(activeProject.image || ROOM_PRESETS[0].img);
   const [roomTitle, setRoomTitle] = useState(activeProject.name || ROOM_PRESETS[0].title);
@@ -65,6 +68,7 @@ export default function VisualizerStudio() {
 
   const [polyPoints, setPolyPoints] = useState([]);
   const [toast, setToast] = useState(null);
+  const [transitionSnapshot, setTransitionSnapshot] = useState(null);
 
   const [historyDepth, setHistoryDepth] = useState(0);
   const [redoDepth, setRedoDepth] = useState(0);
@@ -77,8 +81,33 @@ export default function VisualizerStudio() {
   const isDrawingRef = useRef(false);
   const undoStackRef = useRef([]);
   const redoStackRef = useRef([]);
+  const snapshotCounterRef = useRef(0);
+  const snapshotTimerRef = useRef(null);
 
   const showToast = (message, tone = 'success') => setToast({ message, tone });
+
+  const captureCanvasSnapshot = useCallback(() => {
+    if (prefersReducedMotion) return;
+    const canvas = displayCanvasRef.current;
+    if (!canvas || !imgObjRef.current) return;
+    try {
+      const url = canvas.toDataURL('image/jpeg', 0.85);
+      snapshotCounterRef.current += 1;
+      setTransitionSnapshot({ url, key: snapshotCounterRef.current });
+      if (snapshotTimerRef.current) clearTimeout(snapshotTimerRef.current);
+      snapshotTimerRef.current = setTimeout(() => {
+        setTransitionSnapshot(null);
+      }, 320);
+    } catch {
+      // Gracefully skip dissolve if remote image taints canvas
+    }
+  }, [prefersReducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (snapshotTimerRef.current) clearTimeout(snapshotTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (!toast) return undefined;
@@ -443,7 +472,22 @@ export default function VisualizerStudio() {
     showToast(`Saved "${saved.name}" to My Designs.`);
   };
 
+  const handleSelectSwatch = (sw) => {
+    if (activeSwatch.hex.toLowerCase() === sw.hex.toLowerCase()) return;
+    captureCanvasSnapshot();
+    setActiveSwatch({ name: sw.name, hex: sw.hex });
+  };
+
+  const handleSelectPattern = (patId) => {
+    if (pattern === patId) return;
+    captureCanvasSnapshot();
+    setPattern(patId);
+  };
+
   const handlePresetSelect = (preset) => {
+    if (roomImage !== preset.img) {
+      captureCanvasSnapshot();
+    }
     setRoomImage(preset.img);
     setRoomTitle(preset.title);
     setActiveProject((prev) => ({
@@ -456,14 +500,23 @@ export default function VisualizerStudio() {
 
   return (
     <div className="min-h-screen bg-light-background text-light-on-background font-body flex flex-col">
-      {toast && (
-        <div className="fixed bottom-4 right-4 z-50 max-w-sm shadow-lg">
-          <ToastBanner
-            message={toast.message}
-            onDismiss={() => setToast(null)}
-          />
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key="studio-toast"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+            className="fixed bottom-4 right-4 z-50 max-w-sm shadow-lg"
+          >
+            <ToastBanner
+              message={toast.message}
+              onDismiss={() => setToast(null)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Top Studio Bar */}
       <header className="sticky top-0 z-30 h-16 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/60 px-4 lg:px-5 flex items-center justify-between gap-3">
@@ -597,15 +650,24 @@ export default function VisualizerStudio() {
               <button
                 key={item.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setTool(item.id)}
-                className={`w-14 h-14 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                className={`relative w-14 h-14 rounded-md flex flex-col items-center justify-center gap-1 text-[10px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                   active
-                    ? 'bg-light-primary text-light-on-primary shadow-sm'
+                    ? 'text-light-on-primary'
                     : 'text-light-on-surface-variant hover:bg-light-surface-container'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                {item.label}
+                {active && (
+                  <motion.span
+                    layoutId="studio-active-tool"
+                    transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-light-primary shadow-sm"
+                  />
+                )}
+                <Icon className="relative z-10 w-4 h-4" aria-hidden="true" />
+                <span className="relative z-10">{item.label}</span>
               </button>
             );
           })}
@@ -648,10 +710,21 @@ export default function VisualizerStudio() {
             </div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container text-xs font-medium">
               <span
-                className="w-3 h-3 rounded-sm border border-black/10"
+                className="w-3 h-3 rounded-sm border border-black/10 transition-colors duration-300"
                 style={{ backgroundColor: activeSwatch.hex }}
               />
-              {activeSwatch.name} · {SHEEN_LEVELS[sheenIndex]}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={`${activeSwatch.hex}-${SHEEN_LEVELS[sheenIndex]}`}
+                  initial={{ opacity: 0, y: 2 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -2 }}
+                  transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                  className="whitespace-nowrap"
+                >
+                  {activeSwatch.name} · {SHEEN_LEVELS[sheenIndex]}
+                </motion.span>
+              </AnimatePresence>
             </span>
           </div>
 
@@ -674,77 +747,129 @@ export default function VisualizerStudio() {
               }`}
             />
 
-            {compareMode && (
-              <>
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/60 text-white text-[11px] font-semibold pointer-events-none">
-                  Original
-                </span>
-                <span className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-light-primary/90 text-white text-[11px] font-semibold pointer-events-none">
-                  Painted
-                </span>
-                <div
-                  role="slider"
-                  aria-label="Before and after divider"
-                  aria-valuemin={5}
-                  aria-valuemax={95}
-                  aria-valuenow={Math.round(splitPos)}
-                  tabIndex={0}
-                  onMouseDown={() => setIsDraggingSplit(true)}
-                  onTouchStart={() => setIsDraggingSplit(true)}
-                  className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.45)] cursor-ew-resize z-10"
-                  style={{ left: `${splitPos}%` }}
+            {/* Brief dissolve overlay strictly for discrete swatch/pattern/room switches */}
+            <AnimatePresence>
+              {transitionSnapshot && (
+                <motion.img
+                  key={transitionSnapshot.key}
+                  src={transitionSnapshot.url}
+                  alt=""
+                  aria-hidden="true"
+                  initial={{ opacity: 1 }}
+                  animate={{ opacity: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.26, ease: ARCHITECTURAL_EASE }}
+                  className="absolute inset-0 w-full h-full object-contain pointer-events-none select-none z-[1]"
+                />
+              )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+              {compareMode && (
+                <motion.div
+                  key="studio-compare-overlay"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                  className="absolute inset-0 pointer-events-none z-10"
                 >
-                  <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-light-on-background border border-light-outline-variant shadow-lg flex items-center justify-center">
-                    <MoveHorizontal className="w-4 h-4" />
+                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/60 text-white text-[11px] font-semibold">
+                    Original
+                  </span>
+                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-light-primary/90 text-white text-[11px] font-semibold">
+                    Painted
+                  </span>
+                  <div
+                    role="slider"
+                    aria-label="Before and after divider"
+                    aria-valuemin={5}
+                    aria-valuemax={95}
+                    aria-valuenow={Math.round(splitPos)}
+                    tabIndex={0}
+                    onMouseDown={() => setIsDraggingSplit(true)}
+                    onTouchStart={() => setIsDraggingSplit(true)}
+                    className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.45)] cursor-ew-resize pointer-events-auto"
+                    style={{ left: `${splitPos}%` }}
+                  >
+                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-light-on-background border border-light-outline-variant shadow-lg flex items-center justify-center transition-transform duration-150 hover:scale-105">
+                      <MoveHorizontal className="w-4 h-4" />
+                    </div>
                   </div>
-                </div>
-              </>
-            )}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Floating Bottom Studio Pill */}
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 max-w-[95%] bg-light-surface-container-lowest/95 backdrop-blur border border-light-outline-variant rounded-md px-4 py-2 shadow-lg flex flex-wrap items-center gap-4">
-              {tool !== 'poly' && (
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-semibold whitespace-nowrap">Brush Size</span>
-                  <input
-                    type="range"
-                    min={8}
-                    max={80}
-                    value={brushSize}
-                    onChange={(e) => setBrushSize(Number(e.target.value))}
-                    className="w-24 sm:w-32 accent-[#98331D] cursor-pointer"
-                  />
-                  <span className="text-[11px] font-mono w-8 text-light-on-surface-variant">
-                    {brushSize}px
-                  </span>
-                </div>
-              )}
-
-              {tool === 'poly' && (
-                <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-semibold">
-                    {polyPoints.length} point{polyPoints.length === 1 ? '' : 's'} placed
-                  </span>
-                  {polyPoints.length >= 3 && (
-                    <button
-                      type="button"
-                      onClick={handleFillPolygon}
-                      className="px-3 py-1 rounded-sm bg-light-primary text-light-on-primary text-[11px] font-semibold cursor-pointer"
-                    >
-                      Fill Polygon
-                    </button>
-                  )}
-                  {polyPoints.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => setPolyPoints([])}
-                      className="px-2.5 py-1 rounded-sm border border-light-outline-variant text-[11px] font-semibold cursor-pointer"
-                    >
-                      Cancel
-                    </button>
-                  )}
-                </div>
-              )}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[95%] bg-light-surface-container-lowest/95 backdrop-blur border border-light-outline-variant rounded-md px-4 py-2 shadow-lg flex flex-wrap items-center gap-4">
+              <AnimatePresence mode="wait" initial={false}>
+                {tool !== 'poly' ? (
+                  <motion.div
+                    key="pill-brush-controls"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                    transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                    className="flex items-center gap-2.5"
+                  >
+                    <span className="text-[11px] font-semibold whitespace-nowrap">Brush Size</span>
+                    <input
+                      type="range"
+                      min={8}
+                      max={80}
+                      value={brushSize}
+                      onChange={(e) => setBrushSize(Number(e.target.value))}
+                      className="w-24 sm:w-32 accent-[#98331D] cursor-pointer"
+                    />
+                    <span className="text-[11px] font-mono w-8 tabular-nums text-light-on-surface-variant">
+                      {brushSize}px
+                    </span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="pill-poly-controls"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 3 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -3 }}
+                    transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                    className="flex items-center gap-2.5"
+                  >
+                    <span className="text-[11px] font-semibold tabular-nums">
+                      {polyPoints.length} point{polyPoints.length === 1 ? '' : 's'} placed
+                    </span>
+                    <AnimatePresence initial={false}>
+                      {polyPoints.length >= 3 && (
+                        <motion.button
+                          key="fill-poly-btn"
+                          type="button"
+                          initial={{ opacity: 0, scale: 0.94 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.94 }}
+                          transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                          onClick={handleFillPolygon}
+                          className="px-3 py-1 rounded-sm bg-light-primary text-light-on-primary text-[11px] font-semibold cursor-pointer"
+                        >
+                          Fill Polygon
+                        </motion.button>
+                      )}
+                      {polyPoints.length > 0 && (
+                        <motion.button
+                          key="cancel-poly-btn"
+                          type="button"
+                          initial={{ opacity: 0, scale: 0.94 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.94 }}
+                          transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                          onClick={() => setPolyPoints([])}
+                          className="px-2.5 py-1 rounded-sm border border-light-outline-variant text-[11px] font-semibold hover:bg-light-surface-container transition-colors cursor-pointer"
+                        >
+                          Cancel
+                        </motion.button>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <span className="hidden sm:inline text-[11px] text-light-on-surface-variant">
                 Tip: Toggle Before / After to inspect edges.
@@ -754,9 +879,13 @@ export default function VisualizerStudio() {
         </section>
 
         {/* Right Inspector */}
-        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg flex flex-col overflow-hidden lg:max-h-[calc(100vh-6rem)]">
+        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg flex flex-col overflow-hidden">
           {/* Inspector Tabs */}
-          <div className="grid grid-cols-3 border-b border-light-outline-variant/60 bg-light-surface-container-low">
+          <div
+            role="tablist"
+            aria-label="Studio inspector tabs"
+            className="grid grid-cols-3 border-b border-light-outline-variant/60 bg-light-surface-container-low"
+          >
             {[
               { id: 'colours', label: 'Colours', icon: Palette },
               { id: 'patterns', label: 'Patterns', icon: Layers },
@@ -768,27 +897,46 @@ export default function VisualizerStudio() {
                 <button
                   key={tab.id}
                   type="button"
+                  role="tab"
+                  aria-selected={active}
                   onClick={() => setInspectorTab(tab.id)}
-                  className={`py-3 px-2 flex items-center justify-center gap-1.5 text-xs font-semibold border-b-2 transition-colors cursor-pointer ${
+                  className={`relative py-3 px-2 flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-light-primary ${
                     active
-                      ? 'border-light-primary text-light-primary bg-light-surface-container-lowest'
-                      : 'border-transparent text-light-on-surface-variant hover:text-light-on-background'
+                      ? 'text-light-primary bg-light-surface-container-lowest'
+                      : 'text-light-on-surface-variant hover:text-light-on-background'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
-                  {tab.label}
+                  <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{tab.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="studio-inspector-tab-indicator"
+                      transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-light-primary"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4 space-y-5">
-            {inspectorTab === 'colours' && (
+          <div className="flex-1 p-4">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={inspectorTab}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
+                className="space-y-5"
+              >
+                {inspectorTab === 'colours' && (
               <>
                 {/* Active Shade Card */}
                 <div className="p-3 rounded-md border border-light-outline-variant/60 bg-light-surface-container-low flex items-center gap-3">
                   <label
-                    className="w-12 h-12 rounded-md border border-black/15 shrink-0 cursor-pointer relative overflow-hidden"
+                    className="w-12 h-12 rounded-md border border-black/15 shrink-0 cursor-pointer relative overflow-hidden transition-colors duration-300"
                     style={{ backgroundColor: activeSwatch.hex }}
                     title="Pick custom colour"
                   >
@@ -805,10 +953,20 @@ export default function VisualizerStudio() {
                     <p className="text-[10px] uppercase tracking-wider font-semibold text-light-on-surface-variant">
                       Active Pigment
                     </p>
-                    <p className="text-sm font-semibold truncate">{activeSwatch.name}</p>
-                    <p className="text-xs font-mono text-light-on-surface-variant">
-                      {activeSwatch.hex}
-                    </p>
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.div
+                        key={`${activeSwatch.name}-${activeSwatch.hex}`}
+                        initial={{ opacity: 0, y: 3 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -3 }}
+                        transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                      >
+                        <p className="text-sm font-semibold truncate">{activeSwatch.name}</p>
+                        <p className="text-xs font-mono text-light-on-surface-variant">
+                          {activeSwatch.hex}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
                   </div>
                 </div>
 
@@ -822,22 +980,33 @@ export default function VisualizerStudio() {
                         <button
                           key={sw.name}
                           type="button"
-                          onClick={() => setActiveSwatch({ name: sw.name, hex: sw.hex })}
-                          className={`group flex flex-col items-center gap-1 cursor-pointer`}
+                          aria-pressed={active}
+                          onClick={() => handleSelectSwatch(sw)}
+                          className="group flex flex-col items-center gap-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1 rounded-md"
                         >
                           <span
-                            className={`w-full aspect-square rounded-md border-2 flex items-center justify-center transition-transform ${
+                            className={`relative w-full aspect-square rounded-md border-2 flex items-center justify-center transition-[transform,border-color,box-shadow] duration-200 ${
                               active
-                                ? 'border-light-primary scale-105 shadow-sm'
-                                : 'border-white shadow-sm group-hover:scale-105'
+                                ? 'border-light-primary scale-[1.04] shadow-sm'
+                                : 'border-white shadow-sm group-hover:scale-[1.03]'
                             }`}
                             style={{ backgroundColor: sw.hex }}
                           >
                             {active && (
-                              <Check className="w-4 h-4 text-white drop-shadow" />
+                              <motion.span
+                                layoutId="studio-swatch-check"
+                                transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                                className="flex items-center justify-center"
+                              >
+                                <Check className="w-4 h-4 text-white drop-shadow" aria-hidden="true" />
+                              </motion.span>
                             )}
                           </span>
-                          <span className="text-[10px] font-medium truncate w-full text-center">
+                          <span
+                            className={`text-[10px] font-medium truncate w-full text-center transition-colors ${
+                              active ? 'text-light-primary font-semibold' : 'text-light-on-background'
+                            }`}
+                          >
                             {sw.short}
                           </span>
                         </button>
@@ -899,24 +1068,36 @@ export default function VisualizerStudio() {
                     <button
                       key={pat.id}
                       type="button"
-                      onClick={() => setPattern(pat.id)}
-                      className={`w-full text-left p-3 rounded-md border flex items-start gap-3 transition-colors cursor-pointer ${
+                      aria-pressed={active}
+                      onClick={() => handleSelectPattern(pat.id)}
+                      className={`relative w-full text-left p-3 rounded-md border flex items-start gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                         active
-                          ? 'border-light-primary bg-light-surface-variant/40'
+                          ? 'border-light-primary/30 bg-light-surface-variant/40'
                           : 'border-light-outline-variant/60 hover:bg-light-surface-container-low'
                       }`}
                     >
+                      {active && (
+                        <motion.span
+                          layoutId="studio-pattern-ring"
+                          transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -inset-[1px] rounded-md border-2 border-light-primary"
+                        />
+                      )}
                       <span className="w-9 h-9 rounded-sm bg-light-surface-container flex items-center justify-center shrink-0">
                         <Sparkles
-                          className={`w-4 h-4 ${
+                          className={`w-4 h-4 transition-colors ${
                             active ? 'text-light-primary' : 'text-light-on-surface-variant'
                           }`}
                         />
                       </span>
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className="text-sm font-semibold">{pat.name}</p>
                         <p className="text-xs text-light-on-surface-variant">{pat.desc}</p>
                       </div>
+                      {active && (
+                        <Check className="w-4 h-4 text-light-primary shrink-0 mt-0.5" aria-hidden="true" />
+                      )}
                     </button>
                   );
                 })}
@@ -934,29 +1115,47 @@ export default function VisualizerStudio() {
                     <button
                       key={preset.id}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => handlePresetSelect(preset)}
-                      className={`w-full text-left rounded-md border overflow-hidden transition-all cursor-pointer ${
+                      className={`group relative w-full text-left rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                         active
-                          ? 'border-light-primary ring-2 ring-light-primary/25'
+                          ? 'border-light-primary/30 shadow-sm'
                           : 'border-light-outline-variant/60 hover:border-light-primary/60'
                       }`}
                     >
-                      <img
-                        src={preset.img}
-                        alt={preset.title}
-                        className="w-full h-24 object-cover"
-                      />
-                      <div className="p-2.5 bg-light-surface-container-lowest">
-                        <p className="text-xs font-semibold">{preset.title}</p>
-                        <p className="text-[11px] text-light-on-surface-variant">
-                          {preset.subtitle}
-                        </p>
+                      {active && (
+                        <motion.span
+                          layoutId="studio-room-ring"
+                          transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute -inset-[1px] z-10 rounded-md border-2 border-light-primary ring-2 ring-light-primary/20"
+                        />
+                      )}
+                      <div className="overflow-hidden rounded-t-[5px]">
+                        <img
+                          src={preset.img}
+                          alt={preset.title}
+                          className="w-full h-24 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="p-2.5 rounded-b-[5px] bg-light-surface-container-lowest flex items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold truncate">{preset.title}</p>
+                          <p className="text-[11px] text-light-on-surface-variant truncate">
+                            {preset.subtitle}
+                          </p>
+                        </div>
+                        {active && (
+                          <Check className="w-3.5 h-3.5 text-light-primary shrink-0" aria-hidden="true" />
+                        )}
                       </div>
                     </button>
                   );
                 })}
               </div>
-            )}
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Footer Estimate */}

@@ -1,4 +1,6 @@
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { AppProvider, useApp, ROUTES } from './context/AppContext.jsx';
+import { ARCHITECTURAL_EASE } from './components/MotionPrimitives.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { LoginPage } from './pages/LoginPage.jsx';
 import { SignUpPage } from './pages/SignUpPage.jsx';
@@ -10,9 +12,7 @@ import VisualizerStudio from './pages/VisualizerStudio.jsx';
 import MyDesigns from './pages/MyDesigns.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
 
-function AppRouter() {
-  const { route } = useApp();
-
+function renderRoute(route) {
   switch (route) {
     case ROUTES.LOGIN:
       return <LoginPage />;
@@ -38,10 +38,44 @@ function AppRouter() {
   }
 }
 
+const CANVAS_ROUTES = new Set([
+  ROUTES.WALL_SELECTION,
+  ROUTES.PAINT_PREVIEW,
+  ROUTES.STUDIO,
+]);
+
+function AppRouter() {
+  const { route, pendingAnchorRef } = useApp();
+  const isCanvasRoute = CANVAS_ROUTES.has(route);
+
+  const handleExitComplete = () => {
+    if (!pendingAnchorRef.current) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    pendingAnchorRef.current = false;
+  };
+
+  return (
+    <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
+      <motion.div
+        key={route}
+        initial={isCanvasRoute ? { opacity: 0 } : { opacity: 0, y: 6 }}
+        animate={isCanvasRoute ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: isCanvasRoute ? 0.2 : 0.24, ease: ARCHITECTURAL_EASE }}
+      >
+        {renderRoute(route)}
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   return (
-    <AppProvider>
-      <AppRouter />
-    </AppProvider>
+    <MotionConfig reducedMotion="user">
+      <AppProvider>
+        <AppRouter />
+      </AppProvider>
+    </MotionConfig>
   );
 }

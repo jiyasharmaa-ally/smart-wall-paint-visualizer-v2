@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { PaintRoller, User, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useApp, ROUTES } from '../context/AppContext.jsx';
 import { IMAGES } from '../data/mockData.js';
+import { ARCHITECTURAL_EASE, AtelierReveal, MaskedLine } from '../components/MotionPrimitives.jsx';
 
 export function SignUpPage() {
   const { navigate, setUser } = useApp();
@@ -39,223 +41,253 @@ export function SignUpPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[45%_55%]">
-      {/* Left Section (45%): Editorial Interior Photography */}
-      <aside className="relative min-h-[300px] lg:min-h-screen overflow-hidden bg-dark-surface flex flex-col justify-between p-gutter-lg sm:p-gutter-xl">
-        <img
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[58%_42%] bg-light-surface">
+      {/* Left Luminous Editorial Photograph */}
+      <aside className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-screen overflow-hidden bg-light-surface-container-high flex flex-col justify-between p-6 sm:p-10 lg:p-12">
+        <motion.img
+          initial={{ scale: 1.05, opacity: 0.9 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.1, ease: ARCHITECTURAL_EASE }}
           src={IMAGES.bedroomCalm}
-          alt="Serene bedroom with warm natural daylight and neutral linen walls"
+          alt="Serene bedroom painted in warm alabaster linen with soft morning daylight"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/75" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#1C1C19]/42 via-transparent to-[#1C1C19]/72 pointer-events-none"
+        />
 
         <button
           type="button"
           onClick={() => navigate(ROUTES.LANDING)}
-          className="relative z-10 flex items-center gap-gutter-sm text-left"
+          className="relative z-10 inline-flex items-center gap-3 text-left self-start cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF9F4]"
         >
-          <span className="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
-            <PaintRoller className="w-5 h-5" aria-hidden="true" />
-          </span>
-          <span className="font-headline text-title-lg text-dark-on-background">
-            Smart Wall Paint Visualizer
+          <span aria-hidden="true" className="w-2.5 h-2.5 bg-[#FCF9F4] inline-block" />
+          <span className="font-headline text-[19px] text-[#FCF9F4] tracking-[-0.01em]">
+            Smart Wall
           </span>
         </button>
 
-        <div className="relative z-10 flex flex-col gap-gutter-md max-w-md pt-gutter-xl">
-          <h1 className="font-display text-headline-lg-mobile lg:text-headline-lg text-dark-on-background text-balance">
-            Create a Space That Feels Like You.
-          </h1>
-          <p className="font-body text-body-lg text-dark-on-surface text-pretty">
-            Join us and start experimenting with colours, styles, and beautiful room
-            transformations.
+        <div className="relative z-10 max-w-lg flex flex-col gap-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FCF9F4]/80">
+            Plate V — Warm Linen Bedroom
           </p>
-          <p className="font-label text-label-md text-dark-primary pt-gutter-xs">
-            Imagine It. Paint It. See It.
+          <h1 className="font-display font-medium text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.12] tracking-[-0.02em] text-[#FCF9F4]">
+            Begin a space that feels <em className="italic font-normal">quietly yours.</em>
+          </h1>
+          <p className="font-body font-light text-[14px] sm:text-[15px] leading-[1.6] text-[#FCF9F4]/88 max-w-md hidden sm:block">
+            Build your private archive of room previews, undertone comparisons, and decorator-ready
+            specifications.
           </p>
         </div>
       </aside>
 
-      {/* Right Section (55%): Registration Form */}
-      <main className="bg-light-surface flex flex-col justify-center px-gutter-md sm:px-gutter-xl py-gutter-xl">
-        <div className="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
-          <header className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
-              Create Your Account
+      {/* Right Warm-Ivory Editorial Registration Form */}
+      <main className="bg-light-surface flex flex-col justify-between px-6 sm:px-12 lg:px-14 py-8 sm:py-10">
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.LANDING)}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Home</span>
+          </button>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">
+            New Account
+          </span>
+        </div>
+
+        <div className="w-full max-w-sm mx-auto py-8 flex flex-col gap-7">
+          <header className="flex flex-col gap-2">
+            <h2 className="font-display font-medium text-[clamp(1.9rem,2.8vw,2.4rem)] leading-[1.08] tracking-[-0.02em] text-light-on-surface">
+              <MaskedLine>Create account</MaskedLine>
             </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              Start your virtual painting journey today.
-            </p>
+            <AtelierReveal immediate delay={0.12} y={10}>
+              <p className="font-body font-light text-[14px] text-light-on-surface-variant">
+                Open your personal atelier in under a minute.
+              </p>
+            </AtelierReveal>
           </header>
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
             {/* Full Name */}
-            <div className="flex flex-col gap-gutter-xs">
-              <label htmlFor="signup-name" className="font-label text-label-md text-light-on-surface">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="signup-name"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
+              >
                 Full Name
               </label>
-              <div className="relative flex items-center">
-                <User
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  id="signup-name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Elena Vance"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.name ? 'border-light-error' : 'border-light-outline-variant'
-                  }`}
-                />
-              </div>
+              <input
+                id="signup-name"
+                type="text"
+                autoComplete="name"
+                required
+                aria-invalid={Boolean(errors.name)}
+                aria-describedby={errors.name ? 'signup-name-error' : undefined}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Elena Vance"
+                className={`w-full bg-transparent border-b py-2 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                  errors.name
+                    ? 'border-light-error focus:border-light-error'
+                    : 'border-light-outline-variant focus:border-light-primary'
+                }`}
+              />
               {errors.name && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="signup-name-error" role="alert" className="font-body text-[12px] text-light-error">
                   Please enter your full name.
                 </p>
               )}
             </div>
 
             {/* Email */}
-            <div className="flex flex-col gap-gutter-xs">
-              <label htmlFor="signup-email" className="font-label text-label-md text-light-on-surface">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="signup-email"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
+              >
                 Email Address
               </label>
-              <div className="relative flex items-center">
-                <Mail
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  id="signup-email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="elena@atelierstudio.com"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.email ? 'border-light-error' : 'border-light-outline-variant'
-                  }`}
-                />
-              </div>
+              <input
+                id="signup-email"
+                type="email"
+                autoComplete="email"
+                required
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? 'signup-email-error' : undefined}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="elena@atelierstudio.com"
+                className={`w-full bg-transparent border-b py-2 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                  errors.email
+                    ? 'border-light-error focus:border-light-error'
+                    : 'border-light-outline-variant focus:border-light-primary'
+                }`}
+              />
               {errors.email && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="signup-email-error" role="alert" className="font-body text-[12px] text-light-error">
                   Please enter a valid email address.
                 </p>
               )}
             </div>
 
             {/* Password */}
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="signup-password"
-                className="font-label text-label-md text-light-on-surface"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
               >
                 Password
               </label>
               <div className="relative flex items-center">
-                <Lock
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
                 <input
                   id="signup-password"
                   type={showPw ? 'text' : 'password'}
                   autoComplete="new-password"
                   required
+                  aria-invalid={Boolean(errors.password)}
+                  aria-describedby={errors.password ? 'signup-password-error' : undefined}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 8 characters"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-11 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.password ? 'border-light-error' : 'border-light-outline-variant'
+                  className={`w-full bg-transparent border-b pr-10 py-2 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                    errors.password
+                      ? 'border-light-error focus:border-light-error'
+                      : 'border-light-outline-variant focus:border-light-primary'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPw((prev) => !prev)}
                   aria-label={showPw ? 'Hide password' : 'Show password'}
-                  className="absolute right-gutter-sm w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="absolute right-0 w-9 h-9 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   {showPw ? (
-                    <EyeOff className="w-5 h-5" aria-hidden="true" />
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
                   ) : (
-                    <Eye className="w-5 h-5" aria-hidden="true" />
+                    <Eye className="w-4 h-4" aria-hidden="true" />
                   )}
                 </button>
               </div>
               {errors.password && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="signup-password-error" role="alert" className="font-body text-[12px] text-light-error">
                   Password must be at least 8 characters.
                 </p>
               )}
             </div>
 
             {/* Confirm Password */}
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="signup-confirm"
-                className="font-label text-label-md text-light-on-surface"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
               >
                 Confirm Password
               </label>
               <div className="relative flex items-center">
-                <Lock
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
                 <input
                   id="signup-confirm"
                   type={showConfirm ? 'text' : 'password'}
                   autoComplete="new-password"
                   required
+                  aria-invalid={Boolean(errors.confirm)}
+                  aria-describedby={errors.confirm ? 'signup-confirm-error' : undefined}
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   placeholder="Re-enter your password"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-11 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.confirm ? 'border-light-error' : 'border-light-outline-variant'
+                  className={`w-full bg-transparent border-b pr-10 py-2 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                    errors.confirm
+                      ? 'border-light-error focus:border-light-error'
+                      : 'border-light-outline-variant focus:border-light-primary'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirm((prev) => !prev)}
                   aria-label={showConfirm ? 'Hide confirm password' : 'Show confirm password'}
-                  className="absolute right-gutter-sm w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="absolute right-0 w-9 h-9 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   {showConfirm ? (
-                    <EyeOff className="w-5 h-5" aria-hidden="true" />
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
                   ) : (
-                    <Eye className="w-5 h-5" aria-hidden="true" />
+                    <Eye className="w-4 h-4" aria-hidden="true" />
                   )}
                 </button>
               </div>
               {errors.confirm && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="signup-confirm-error" role="alert" className="font-body text-[12px] text-light-error">
                   Passwords do not match.
                 </p>
               )}
             </div>
 
             {/* Terms */}
-            <div className="flex flex-col gap-gutter-xs pt-gutter-xs">
-              <label className="inline-flex items-start gap-gutter-sm cursor-pointer">
+            <div className="flex flex-col gap-1.5 pt-1">
+              <label className="inline-flex items-start gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={terms}
+                  aria-invalid={Boolean(errors.terms)}
+                  aria-describedby={errors.terms ? 'signup-terms-error' : undefined}
                   onChange={(e) => setTerms(e.target.checked)}
-                  className="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary"
+                  className="mt-0.5 w-4 h-4 rounded-[2px] border-light-outline-variant accent-light-primary cursor-pointer"
                 />
-                <span className="font-body text-body-sm text-light-on-surface-variant">
+                <span className="font-body text-[12px] leading-[1.55] text-light-on-surface-variant">
                   I agree to the{' '}
-                  <span className="text-light-primary hover:underline">Terms and Conditions</span>{' '}
-                  and <span className="text-light-primary hover:underline">Privacy Policy</span>.
+                  <span className="text-light-on-surface underline decoration-light-outline-variant underline-offset-2">
+                    Terms and Conditions
+                  </span>{' '}
+                  and{' '}
+                  <span className="text-light-on-surface underline decoration-light-outline-variant underline-offset-2">
+                    Privacy Policy
+                  </span>
+                  .
                 </span>
               </label>
               {errors.terms && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="signup-terms-error" role="alert" className="font-body text-[12px] text-light-error">
                   Please accept the Terms and Conditions to continue.
                 </p>
               )}
@@ -263,30 +295,40 @@ export function SignUpPage() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 mt-gutter-xs"
+              className="group w-full inline-flex items-center justify-between rounded-[2px] bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 cursor-pointer mt-1"
             >
-              Create Account
+              <span>Create Account</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </button>
 
             {success && (
-              <p className="rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-sm text-center">
-                Account created! Taking you to your Visualizer Studio...
+              <p
+                role="status"
+                aria-live="polite"
+                className="rounded-[2px] bg-light-secondary-container text-light-on-secondary-container px-4 py-3 font-body text-[13px]"
+              >
+                Account created. Opening your studio workspace…
               </p>
             )}
           </form>
 
-          <div className="flex items-center gap-gutter-md">
-            <div className="flex-1 h-px bg-light-outline-variant" />
-            <span className="font-label text-label-sm text-light-on-surface-variant">OR</span>
-            <div className="flex-1 h-px bg-light-outline-variant" />
+          <div className="flex items-center gap-4">
+            <div className="flex-1 h-px bg-light-outline-variant/65" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-light-on-surface-variant">
+              Or
+            </span>
+            <div className="flex-1 h-px bg-light-outline-variant/65" />
           </div>
 
           <button
             type="button"
             onClick={() => navigate(ROUTES.DASHBOARD)}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95"
+            className="w-full inline-flex items-center justify-center gap-3 rounded-[2px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors hover:border-light-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
-            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -306,18 +348,18 @@ export function SignUpPage() {
             </svg>
             <span>Continue with Google</span>
           </button>
-
-          <p className="font-body text-body-md text-light-on-surface-variant text-center">
-            Already have an account?
-            <button
-              type="button"
-              onClick={() => navigate(ROUTES.LOGIN)}
-              className="font-label text-label-lg text-light-primary hover:underline ml-gutter-xs"
-            >
-              Log in.
-            </button>
-          </p>
         </div>
+
+        <p className="font-body text-[13px] text-light-on-surface-variant text-center">
+          Already have an account?{' '}
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.LOGIN)}
+            className="font-semibold text-light-primary hover:underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            Sign in
+          </button>
+        </p>
       </main>
     </div>
   );

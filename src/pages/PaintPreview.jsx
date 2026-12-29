@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
   Undo2,
@@ -29,6 +30,7 @@ import {
   DUAL_TONE_SWATCHES,
 } from '../data/mockData.js';
 import { ToastBanner } from '../components/ToastBanner.jsx';
+import { ARCHITECTURAL_EASE } from '../components/MotionPrimitives.jsx';
 
 const FINISH_OPTIONS = [
   { id: 'Matte', label: 'Matte', desc: 'Velvety, zero-glare depth' },
@@ -72,6 +74,7 @@ function getPatternStyle(patternType, scale, hex) {
 
 export default function PaintPreview() {
   const { navigate, activeProject, setActiveProject, saveCurrentDesign } = useApp();
+  const prefersReducedMotion = useReducedMotion();
 
   const initialSwatch = {
     name: activeProject.selectedColour?.name || 'Sage Mist',
@@ -271,6 +274,17 @@ export default function PaintPreview() {
   }, []);
 
   useEffect(() => {
+    if (!showDownloadModal) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setShowDownloadModal(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [showDownloadModal]);
+
+  useEffect(() => {
     if (!isDraggingSplit) return undefined;
     const handleMove = (e) => {
       if (!canvasBoxRef.current) return;
@@ -321,7 +335,7 @@ export default function PaintPreview() {
   const renderPaintLayers = () => (
     <>
       <div
-        className="wall-mask-region absolute inset-0 transition-all duration-300 pointer-events-none"
+        className="wall-mask-region absolute inset-0 transition-[background-color,opacity,filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
         style={{
           backgroundColor: appliedSwatch.hex,
           opacity: opacity / 100,
@@ -331,7 +345,7 @@ export default function PaintPreview() {
       />
       {designMode === 'dual' && (
         <div
-          className="wall-mask-region absolute inset-0 transition-all duration-300 pointer-events-none"
+          className="wall-mask-region absolute inset-0 transition-[background-color,opacity,filter,clip-path] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none"
           style={{
             backgroundColor: dualSwatch.hex,
             opacity: (opacity / 100) * 0.92,
@@ -346,7 +360,7 @@ export default function PaintPreview() {
       )}
       {designMode === 'pattern' && (
         <div
-          className="wall-mask-region absolute inset-0 pointer-events-none transition-all duration-300"
+          className="wall-mask-region absolute inset-0 pointer-events-none transition-[opacity,background-size] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             ...getPatternStyle(patternType, patternScale, appliedSwatch.hex),
             opacity: Math.min(0.88, (opacity / 100) * 0.95),
@@ -355,7 +369,7 @@ export default function PaintPreview() {
       )}
       {sheenOverlayStyle && (
         <div
-          className="wall-mask-region absolute inset-0 pointer-events-none transition-opacity duration-300"
+          className="wall-mask-region absolute inset-0 pointer-events-none transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           style={{
             ...sheenOverlayStyle,
             opacity: Math.min(0.85, opacity / 100),
@@ -367,14 +381,23 @@ export default function PaintPreview() {
 
   return (
     <div className="min-h-screen bg-light-background text-light-on-background font-body flex flex-col">
-      {toast && (
-        <div className="fixed bottom-4 right-4 z-50 max-w-sm shadow-lg">
-          <ToastBanner
-            message={toast.message}
-            onDismiss={() => setToast(null)}
-          />
-        </div>
-      )}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            key="paint-preview-toast"
+            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+            className="fixed bottom-4 right-4 z-50 max-w-sm shadow-lg"
+          >
+            <ToastBanner
+              message={toast.message}
+              onDismiss={() => setToast(null)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-30 h-16 bg-light-surface-container-lowest/95 backdrop-blur border-b border-light-outline-variant/60 px-4 lg:px-6 flex items-center justify-between gap-3">
@@ -498,17 +521,17 @@ export default function PaintPreview() {
       </div>
 
       {/* Main 3-Column Studio Workspace */}
-      <main className="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)_320px] gap-4 p-4 lg:p-5">
+      <main className="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)_320px] lg:items-start gap-4 p-4 lg:p-5">
         {/* Left Panel: Paint Library */}
-        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col max-h-[calc(100vh-12rem)] lg:sticky lg:top-20">
-          <div className="flex items-center justify-between mb-3">
+        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6.25rem)]">
+          <div className="shrink-0 flex items-center justify-between mb-3">
             <h2 className="font-display text-lg font-semibold">Paint Library</h2>
             <span className="text-[11px] font-mono text-light-on-surface-variant bg-light-surface-container px-2 py-0.5 rounded-sm">
               {filteredSwatches.length} shades
             </span>
           </div>
 
-          <div className="relative mb-3">
+          <div className="shrink-0 relative mb-3">
             <Search className="w-4 h-4 text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -519,52 +542,91 @@ export default function PaintPreview() {
             />
           </div>
 
-          <div className="flex flex-wrap gap-1.5 mb-3">
+          <div className="shrink-0 flex flex-wrap gap-1.5 mb-3">
             {PAINT_CATEGORIES.map((cat) => {
               const active = selectedCategory === cat;
               return (
                 <button
                   key={cat}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`px-2.5 py-1 rounded-sm text-[11px] font-semibold transition-colors cursor-pointer ${
+                  className={`relative px-2.5 py-1 rounded-sm text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                     active
-                      ? 'bg-light-primary text-light-on-primary'
+                      ? 'text-light-on-primary'
                       : 'bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high'
                   }`}
                 >
-                  {cat}
+                  {active && (
+                    <motion.span
+                      layoutId="paint-preview-category-pill"
+                      transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-sm bg-light-primary"
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
                 </button>
               );
             })}
           </div>
 
-          <div className="flex-1 overflow-y-auto pr-1 grid grid-cols-2 gap-2.5 content-start">
+          <div className="flex-1 min-h-0 lg:overflow-y-auto pr-1 grid grid-cols-2 gap-2.5 content-start">
             {filteredSwatches.map((swatch) => {
               const isSelected = pendingSwatch.hex === swatch.hex;
               const isApplied = appliedSwatch.hex === swatch.hex;
+              const isPendingOnly = isSelected && !isApplied;
               return (
                 <button
                   key={swatch.name}
                   type="button"
+                  aria-pressed={isSelected}
                   onClick={() => handleApplyColour(swatch)}
-                  className={`group text-left rounded-md border overflow-hidden transition-all cursor-pointer ${
+                  className={`group relative text-left rounded-md border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-1 ${
                     isSelected
-                      ? 'border-light-primary ring-2 ring-light-primary/25 shadow-sm'
+                      ? 'border-light-primary/40 shadow-sm'
                       : 'border-light-outline-variant/60 hover:border-light-primary/60'
                   }`}
                 >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="paint-preview-pending-ring"
+                      transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -inset-[1px] z-10 rounded-md ${
+                        isPendingOnly
+                          ? 'border-2 border-dashed border-light-primary/80'
+                          : 'border-2 border-light-primary ring-2 ring-light-primary/20'
+                      }`}
+                    />
+                  )}
                   <div
-                    className="h-16 relative"
+                    className="h-16 relative overflow-hidden rounded-t-[5px]"
                     style={{ backgroundColor: swatch.hex }}
                   >
-                    {isApplied && (
-                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white/95 text-light-primary flex items-center justify-center shadow-sm">
-                        <Check className="w-3 h-3" />
+                    <AnimatePresence initial={false}>
+                      {isApplied && (
+                        <motion.span
+                          key="applied-check"
+                          layoutId="paint-preview-applied-badge"
+                          initial={{ opacity: 0, scale: 0.75 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.75 }}
+                          transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+                          title="Applied to wall"
+                          className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white/95 text-light-primary flex items-center justify-center shadow-sm"
+                        >
+                          <Check className="w-3 h-3" aria-hidden="true" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    {isPendingOnly && (
+                      <span className="absolute bottom-1 left-1.5 rounded-sm bg-black/55 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-white">
+                        Selected
                       </span>
                     )}
                   </div>
-                  <div className="p-2 bg-light-surface-container-lowest">
+                  <div className="p-2 rounded-b-[5px] bg-light-surface-container-lowest">
                     <p className="text-xs font-semibold truncate">{swatch.name}</p>
                     <p className="text-[10px] font-mono text-light-on-surface-variant">
                       {swatch.hex}
@@ -595,13 +657,24 @@ export default function PaintPreview() {
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-light-surface-container text-xs font-medium">
                 <span
-                  className="w-3 h-3 rounded-sm border border-black/10"
+                  className="w-3 h-3 rounded-sm border border-black/10 transition-colors duration-300"
                   style={{ backgroundColor: appliedSwatch.hex }}
                 />
-                {appliedSwatch.name}
-                <span className="font-mono text-[10px] text-light-on-surface-variant">
-                  {appliedSwatch.hex}
-                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={appliedSwatch.hex}
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                    className="inline-flex items-center gap-1.5"
+                  >
+                    <span>{appliedSwatch.name}</span>
+                    <span className="font-mono text-[10px] text-light-on-surface-variant">
+                      {appliedSwatch.hex}
+                    </span>
+                  </motion.span>
+                </AnimatePresence>
               </span>
             </div>
 
@@ -610,20 +683,32 @@ export default function PaintPreview() {
                 { id: 'original', label: 'Original' },
                 { id: 'painted', label: 'Painted' },
                 { id: 'split', label: 'Split Compare' },
-              ].map((mode) => (
-                <button
-                  key={mode.id}
-                  type="button"
-                  onClick={() => setViewMode(mode.id)}
-                  className={`px-2.5 py-1 rounded-sm text-xs font-semibold transition-colors cursor-pointer ${
-                    viewMode === mode.id
-                      ? 'bg-light-surface-container-lowest text-light-primary shadow-sm'
-                      : 'text-light-on-surface-variant hover:text-light-on-background'
-                  }`}
-                >
-                  {mode.label}
-                </button>
-              ))}
+              ].map((mode) => {
+                const isActive = viewMode === mode.id;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setViewMode(mode.id)}
+                    className={`relative px-2.5 py-1 rounded-sm text-xs font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                      isActive
+                        ? 'text-light-primary'
+                        : 'text-light-on-surface-variant hover:text-light-on-background'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="paint-preview-view-mode"
+                        transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                        aria-hidden="true"
+                        className="absolute inset-0 rounded-sm bg-light-surface-container-lowest shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10 whitespace-nowrap">{mode.label}</span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="flex items-center gap-1">
@@ -684,73 +769,109 @@ export default function PaintPreview() {
               />
 
               {/* Painted mode */}
-              {viewMode === 'painted' && renderPaintLayers()}
-
-              {/* Split compare mode */}
-              {viewMode === 'split' && (
-                <>
-                  <div
-                    className="absolute inset-0 overflow-hidden pointer-events-none"
-                    style={{ clipPath: `inset(0 0 0 ${splitPosition}%)` }}
+              <AnimatePresence initial={false}>
+                {viewMode === 'painted' && (
+                  <motion.div
+                    key="view-painted-layer"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.24, ease: ARCHITECTURAL_EASE }}
+                    className="absolute inset-0 pointer-events-none"
                   >
                     {renderPaintLayers()}
-                  </div>
+                  </motion.div>
+                )}
 
-                  {/* Labels */}
-                  <span className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/60 text-white text-[11px] font-semibold pointer-events-none">
-                    Before
-                  </span>
-                  <span className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-light-primary/90 text-white text-[11px] font-semibold pointer-events-none">
-                    After · {appliedSwatch.name}
-                  </span>
-
-                  {/* Drag Divider */}
-                  <div
-                    role="slider"
-                    aria-label="Before and after split comparison"
-                    aria-valuemin={5}
-                    aria-valuemax={95}
-                    aria-valuenow={Math.round(splitPosition)}
-                    tabIndex={0}
-                    onMouseDown={() => setIsDraggingSplit(true)}
-                    onTouchStart={() => setIsDraggingSplit(true)}
-                    className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] cursor-ew-resize z-10"
-                    style={{ left: `${splitPosition}%` }}
+                {/* Split compare mode */}
+                {viewMode === 'split' && (
+                  <motion.div
+                    key="view-split-layer"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.22, ease: ARCHITECTURAL_EASE }}
+                    className="absolute inset-0"
                   >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-light-on-background shadow-lg border border-light-outline-variant flex items-center justify-center">
-                      <MoveHorizontal className="w-4 h-4" />
+                    <div
+                      className="absolute inset-0 overflow-hidden pointer-events-none"
+                      style={{ clipPath: `inset(0 0 0 ${splitPosition}%)` }}
+                    >
+                      {renderPaintLayers()}
                     </div>
-                  </div>
-                </>
-              )}
 
-              {viewMode === 'original' && (
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-black/65 text-white text-[11px] font-semibold">
-                  Original Unpainted Room
-                </span>
-              )}
+                    {/* Labels */}
+                    <span className="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-black/60 text-white text-[11px] font-semibold pointer-events-none">
+                      Before
+                    </span>
+                    <span className="absolute top-3 right-3 px-2 py-0.5 rounded-sm bg-light-primary/90 text-white text-[11px] font-semibold pointer-events-none transition-colors duration-300">
+                      After · {appliedSwatch.name}
+                    </span>
+
+                    {/* Drag Divider */}
+                    <div
+                      role="slider"
+                      aria-label="Before and after split comparison"
+                      aria-valuemin={5}
+                      aria-valuemax={95}
+                      aria-valuenow={Math.round(splitPosition)}
+                      tabIndex={0}
+                      onMouseDown={() => setIsDraggingSplit(true)}
+                      onTouchStart={() => setIsDraggingSplit(true)}
+                      className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)] cursor-ew-resize z-10"
+                      style={{ left: `${splitPosition}%` }}
+                    >
+                      <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-9 h-9 rounded-full bg-white text-light-on-background shadow-lg border border-light-outline-variant flex items-center justify-center transition-transform duration-150 hover:scale-105">
+                        <MoveHorizontal className="w-4 h-4" />
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+
+                {viewMode === 'original' && (
+                  <motion.span
+                    key="view-original-badge"
+                    initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.2, ease: ARCHITECTURAL_EASE }}
+                    className="absolute top-3 left-3 px-2.5 py-1 rounded-sm bg-black/65 text-white text-[11px] font-semibold pointer-events-none"
+                  >
+                    Original Unpainted Room
+                  </motion.span>
+                )}
+              </AnimatePresence>
             </div>
           </div>
 
           {/* Split Scrub Slider (visible in split mode) */}
-          {viewMode === 'split' && (
-            <div className="flex items-center gap-3 px-1">
-              <span className="text-[11px] font-semibold text-light-on-surface-variant">
-                Original
-              </span>
-              <input
-                type="range"
-                min={5}
-                max={95}
-                value={splitPosition}
-                onChange={(e) => setSplitPosition(Number(e.target.value))}
-                className="flex-1 accent-[#98331D] cursor-pointer"
-              />
-              <span className="text-[11px] font-semibold text-light-primary">
-                Painted ({Math.round(100 - splitPosition)}%)
-              </span>
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {viewMode === 'split' && (
+              <motion.div
+                key="split-scrub-bar"
+                initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+                className="flex items-center gap-3 px-1"
+              >
+                <span className="text-[11px] font-semibold text-light-on-surface-variant">
+                  Original
+                </span>
+                <input
+                  type="range"
+                  min={5}
+                  max={95}
+                  value={splitPosition}
+                  onChange={(e) => setSplitPosition(Number(e.target.value))}
+                  className="flex-1 accent-[#98331D] cursor-pointer"
+                />
+                <span className="text-[11px] font-semibold text-light-primary tabular-nums">
+                  Painted ({Math.round(100 - splitPosition)}%)
+                </span>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Bottom Canvas Action Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant/50">
@@ -794,7 +915,7 @@ export default function PaintPreview() {
         </section>
 
         {/* Right Panel: Adjustment Controls */}
-        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col gap-5 max-h-[calc(100vh-12rem)] overflow-y-auto lg:sticky lg:top-20">
+        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col gap-5 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto">
           {/* Selected vs Applied */}
           <div>
             <h2 className="font-display text-lg font-semibold mb-3 flex items-center gap-2">
@@ -803,25 +924,72 @@ export default function PaintPreview() {
             </h2>
 
             <div className="grid grid-cols-2 gap-2.5 mb-3">
-              <div className="p-2 rounded-md border border-light-outline-variant/60 bg-light-surface-container-low">
+              <div
+                className={`p-2 rounded-md border transition-colors duration-200 bg-light-surface-container-low ${
+                  pendingSwatch.hex !== appliedSwatch.hex
+                    ? 'border-dashed border-light-primary/70'
+                    : 'border-light-outline-variant/60'
+                }`}
+              >
                 <div
-                  className="h-9 rounded-sm mb-1.5 border border-black/10"
+                  className="h-9 rounded-sm mb-1.5 border border-black/10 transition-colors duration-300"
                   style={{ backgroundColor: pendingSwatch.hex }}
                 />
-                <p className="text-[10px] uppercase tracking-wider text-light-on-surface-variant font-semibold">
-                  Selected
-                </p>
-                <p className="text-xs font-semibold truncate">{pendingSwatch.name}</p>
+                <div className="flex items-center justify-between gap-1">
+                  <p className="text-[10px] uppercase tracking-wider text-light-on-surface-variant font-semibold">
+                    Selected
+                  </p>
+                  <AnimatePresence initial={false}>
+                    {pendingSwatch.hex !== appliedSwatch.hex && (
+                      <motion.span
+                        key="pending-tag"
+                        initial={{ opacity: 0, x: 4 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 4 }}
+                        transition={{ duration: 0.16, ease: ARCHITECTURAL_EASE }}
+                        className="text-[9px] font-medium text-light-primary"
+                      >
+                        Pending
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={pendingSwatch.name}
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14, ease: ARCHITECTURAL_EASE }}
+                    className="text-xs font-semibold truncate"
+                  >
+                    {pendingSwatch.name}
+                  </motion.p>
+                </AnimatePresence>
               </div>
-              <div className="p-2 rounded-md border border-light-primary/40 bg-light-surface-container-low">
+              <div className="p-2 rounded-md border border-light-primary/60 bg-light-surface-container-low transition-colors duration-200">
                 <div
-                  className="h-9 rounded-sm mb-1.5 border border-black/10"
+                  className="h-9 rounded-sm mb-1.5 border border-black/10 transition-colors duration-300"
                   style={{ backgroundColor: appliedSwatch.hex }}
                 />
-                <p className="text-[10px] uppercase tracking-wider text-light-primary font-semibold">
-                  Applied
-                </p>
-                <p className="text-xs font-semibold truncate">{appliedSwatch.name}</p>
+                <div className="flex items-center justify-between gap-1">
+                  <p className="text-[10px] uppercase tracking-wider text-light-primary font-semibold">
+                    Applied
+                  </p>
+                  <Check className="w-3 h-3 text-light-primary shrink-0" aria-hidden="true" />
+                </div>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.p
+                    key={appliedSwatch.name}
+                    initial={{ opacity: 0, y: 2 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -2 }}
+                    transition={{ duration: 0.14, ease: ARCHITECTURAL_EASE }}
+                    className="text-xs font-semibold truncate"
+                  >
+                    {appliedSwatch.name}
+                  </motion.p>
+                </AnimatePresence>
               </div>
             </div>
 
@@ -909,7 +1077,15 @@ export default function PaintPreview() {
                       <p className="text-xs font-semibold">{opt.label}</p>
                       <p className="text-[11px] text-light-on-surface-variant">{opt.desc}</p>
                     </div>
-                    {active && <Check className="w-4 h-4 text-light-primary shrink-0" />}
+                    {active && (
+                      <motion.span
+                        layoutId="paint-preview-finish-check"
+                        transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                        className="flex items-center justify-center shrink-0"
+                      >
+                        <Check className="w-4 h-4 text-light-primary" aria-hidden="true" />
+                      </motion.span>
+                    )}
                   </button>
                 );
               })}
@@ -933,101 +1109,126 @@ export default function PaintPreview() {
                   <button
                     key={opt.id}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => setDesignMode(opt.id)}
-                    className={`py-2 px-1 rounded-md border flex flex-col items-center gap-1 text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`relative overflow-hidden py-2 px-1 rounded-md border flex flex-col items-center gap-1 text-[11px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
                       active
-                        ? 'border-light-primary bg-light-primary text-light-on-primary'
+                        ? 'border-light-primary text-light-on-primary'
                         : 'border-light-outline-variant/60 hover:bg-light-surface-container-low'
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5" />
-                    {opt.label}
+                    {active && (
+                      <motion.span
+                        layoutId="paint-preview-design-mode"
+                        transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-light-primary"
+                      />
+                    )}
+                    <Icon className="relative z-10 w-3.5 h-3.5" aria-hidden="true" />
+                    <span className="relative z-10 whitespace-nowrap">{opt.label}</span>
                   </button>
                 );
               })}
             </div>
 
-            {designMode === 'dual' && (
-              <div className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 space-y-3">
-                <div>
-                  <p className="text-[11px] font-semibold mb-1.5">Secondary Accent Shade</p>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {DUAL_TONE_SWATCHES.map((ds) => (
-                      <button
-                        key={ds.name}
-                        type="button"
-                        onClick={() => setDualSwatch(ds)}
-                        title={ds.name}
-                        className={`h-8 rounded-sm border-2 transition-all cursor-pointer ${
-                          dualSwatch.hex === ds.hex
-                            ? 'border-light-primary scale-105'
-                            : 'border-white shadow-sm'
-                        }`}
-                        style={{ backgroundColor: ds.hex }}
-                      />
-                    ))}
+            <AnimatePresence mode="wait" initial={false}>
+              {designMode === 'dual' && (
+                <motion.div
+                  key="design-panel-dual"
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+                  className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 space-y-3"
+                >
+                  <div>
+                    <p className="text-[11px] font-semibold mb-1.5">Secondary Accent Shade</p>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {DUAL_TONE_SWATCHES.map((ds) => (
+                        <button
+                          key={ds.name}
+                          type="button"
+                          onClick={() => setDualSwatch(ds)}
+                          title={ds.name}
+                          className={`h-8 rounded-sm border-2 transition-[transform,border-color] duration-150 cursor-pointer ${
+                            dualSwatch.hex === ds.hex
+                              ? 'border-light-primary scale-105'
+                              : 'border-white shadow-sm hover:scale-[1.03]'
+                          }`}
+                          style={{ backgroundColor: ds.hex }}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5">
-                  {['horizontal', 'vertical'].map((dir) => (
-                    <button
-                      key={dir}
-                      type="button"
-                      onClick={() => setDualOrientation(dir)}
-                      className={`py-1.5 rounded-sm text-[11px] font-semibold capitalize border cursor-pointer ${
-                        dualOrientation === dir
-                          ? 'bg-light-primary text-light-on-primary border-light-primary'
-                          : 'bg-light-surface-container-lowest border-light-outline-variant'
-                      }`}
-                    >
-                      {dir} Split
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {designMode === 'pattern' && (
-              <div className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 space-y-3">
-                <div className="grid grid-cols-2 gap-1.5">
-                  {PATTERN_OPTIONS.map((pat) => (
-                    <button
-                      key={pat.id}
-                      type="button"
-                      onClick={() => setPatternType(pat.id)}
-                      className={`p-2 rounded-sm text-left border cursor-pointer ${
-                        patternType === pat.id
-                          ? 'bg-light-primary text-light-on-primary border-light-primary'
-                          : 'bg-light-surface-container-lowest border-light-outline-variant'
-                      }`}
-                    >
-                      <p className="text-[11px] font-semibold">{pat.label}</p>
-                      <p
-                        className={`text-[10px] ${
-                          patternType === pat.id ? 'text-white/80' : 'text-light-on-surface-variant'
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {['horizontal', 'vertical'].map((dir) => (
+                      <button
+                        key={dir}
+                        type="button"
+                        onClick={() => setDualOrientation(dir)}
+                        className={`py-1.5 rounded-sm text-[11px] font-semibold capitalize border transition-colors cursor-pointer ${
+                          dualOrientation === dir
+                            ? 'bg-light-primary text-light-on-primary border-light-primary'
+                            : 'bg-light-surface-container-lowest border-light-outline-variant hover:bg-light-surface-container'
                         }`}
                       >
-                        {pat.desc}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-                <div>
-                  <div className="flex justify-between text-[11px] mb-1">
-                    <span className="font-semibold">Pattern Scale</span>
-                    <span className="font-mono text-light-on-surface-variant">{patternScale}%</span>
+                        {dir} Split
+                      </button>
+                    ))}
                   </div>
-                  <input
-                    type="range"
-                    min={15}
-                    max={100}
-                    value={patternScale}
-                    onChange={(e) => setPatternScale(Number(e.target.value))}
-                    className="w-full accent-[#98331D] cursor-pointer"
-                  />
-                </div>
-              </div>
-            )}
+                </motion.div>
+              )}
+
+              {designMode === 'pattern' && (
+                <motion.div
+                  key="design-panel-pattern"
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: 0.18, ease: ARCHITECTURAL_EASE }}
+                  className="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 space-y-3"
+                >
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {PATTERN_OPTIONS.map((pat) => (
+                      <button
+                        key={pat.id}
+                        type="button"
+                        onClick={() => setPatternType(pat.id)}
+                        className={`p-2 rounded-sm text-left border transition-colors cursor-pointer ${
+                          patternType === pat.id
+                            ? 'bg-light-primary text-light-on-primary border-light-primary'
+                            : 'bg-light-surface-container-lowest border-light-outline-variant hover:bg-light-surface-container'
+                        }`}
+                      >
+                        <p className="text-[11px] font-semibold">{pat.label}</p>
+                        <p
+                          className={`text-[10px] ${
+                            patternType === pat.id ? 'text-white/80' : 'text-light-on-surface-variant'
+                          }`}
+                        >
+                          {pat.desc}
+                        </p>
+                      </button>
+                    ))}
+                  </div>
+                  <div>
+                    <div className="flex justify-between text-[11px] mb-1">
+                      <span className="font-semibold">Pattern Scale</span>
+                      <span className="font-mono text-light-on-surface-variant">{patternScale}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={15}
+                      max={100}
+                      value={patternScale}
+                      onChange={(e) => setPatternScale(Number(e.target.value))}
+                      className="w-full accent-[#98331D] cursor-pointer"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <hr className="border-light-outline-variant/50" />
@@ -1053,77 +1254,123 @@ export default function PaintPreview() {
       </main>
 
       {/* Download Confirmation Modal */}
-      {showDownloadModal && (
-        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant max-w-md w-full p-6 shadow-xl">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h3 className="font-display text-xl font-semibold">Download Preview</h3>
-                <p className="text-xs text-light-on-surface-variant mt-0.5">
-                  Export your rendered room preview with colour specs.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowDownloadModal(false)}
-                className="p-1 rounded-sm hover:bg-light-surface-container cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
+      <AnimatePresence>
+        {showDownloadModal && (
+          <motion.div
+            key="download-modal-root"
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0.14 : 0.24, ease: ARCHITECTURAL_EASE }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          >
+            {/* Clickable backdrop layer (isolated sibling so clicking outside always closes) */}
+            <motion.div
+              role="presentation"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.26, ease: ARCHITECTURAL_EASE }}
+              onClick={() => setShowDownloadModal(false)}
+              className="fixed inset-0 bg-black/50 backdrop-blur-[2px] cursor-pointer"
+            />
 
-            <div className="flex items-center gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 mb-4">
-              <div
-                className="w-12 h-12 rounded-md border border-black/10 shrink-0"
-                style={{ backgroundColor: appliedSwatch.hex }}
-              />
-              <div className="min-w-0">
-                <p className="text-sm font-semibold truncate">{activeProject.name}</p>
-                <p className="text-xs text-light-on-surface-variant">
-                  {appliedSwatch.name} ({appliedSwatch.hex}) · {finish}
-                </p>
+            {/* Dialog panel (above backdrop; never closes on inside click) */}
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="download-modal-title"
+              tabIndex={-1}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+              transition={{ duration: prefersReducedMotion ? 0.14 : 0.3, ease: ARCHITECTURAL_EASE }}
+              className="relative z-10 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant max-w-md w-full p-6 shadow-xl outline-none"
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h3 id="download-modal-title" className="font-display text-xl font-semibold">
+                    Download Preview
+                  </h3>
+                  <p className="text-xs text-light-on-surface-variant mt-0.5">
+                    Export your rendered room preview with colour specs.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close download modal"
+                  onClick={() => setShowDownloadModal(false)}
+                  className="p-1 rounded-sm hover:bg-light-surface-container transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                >
+                  <X className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
-            </div>
 
-            <div className="mb-5">
-              <p className="text-xs font-semibold mb-2">File Format</p>
-              <div className="grid grid-cols-3 gap-2">
-                {['PNG', 'JPG', 'PDF'].map((fmt) => (
-                  <button
-                    key={fmt}
-                    type="button"
-                    onClick={() => setDownloadFormat(fmt)}
-                    className={`py-2 rounded-DEFAULT text-xs font-semibold border cursor-pointer ${
-                      downloadFormat === fmt
-                        ? 'bg-light-primary text-light-on-primary border-light-primary'
-                        : 'border-light-outline-variant hover:bg-light-surface-container-low'
-                    }`}
-                  >
-                    {fmt}
-                  </button>
-                ))}
+              <div className="flex items-center gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 mb-4">
+                <div
+                  className="w-12 h-12 rounded-md border border-black/10 shrink-0 transition-colors duration-300"
+                  style={{ backgroundColor: appliedSwatch.hex }}
+                />
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold truncate">{activeProject.name}</p>
+                  <p className="text-xs text-light-on-surface-variant">
+                    {appliedSwatch.name} ({appliedSwatch.hex}) · {finish}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <div className="flex items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setShowDownloadModal(false)}
-                className="px-4 py-2 rounded-DEFAULT border border-light-outline-variant text-xs font-semibold hover:bg-light-surface-container cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleDownloadConfirm}
-                className="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary text-xs font-semibold hover:opacity-90 cursor-pointer"
-              >
-                Export {downloadFormat}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="mb-5">
+                <p className="text-xs font-semibold mb-2">File Format</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {['PNG', 'JPG', 'PDF'].map((fmt) => {
+                    const active = downloadFormat === fmt;
+                    return (
+                      <button
+                        key={fmt}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setDownloadFormat(fmt)}
+                        className={`relative py-2 rounded-DEFAULT text-xs font-semibold border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary ${
+                          active
+                            ? 'border-light-primary text-light-on-primary'
+                            : 'border-light-outline-variant hover:bg-light-surface-container-low'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="download-format-pill"
+                            transition={{ type: 'spring', stiffness: 460, damping: 38 }}
+                            aria-hidden="true"
+                            className="absolute inset-0 rounded-[inherit] bg-light-primary"
+                          />
+                        )}
+                        <span className="relative z-10">{fmt}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowDownloadModal(false)}
+                  className="px-4 py-2 rounded-DEFAULT border border-light-outline-variant text-xs font-semibold hover:bg-light-surface-container transition-colors cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDownloadConfirm}
+                  className="px-4 py-2 rounded-DEFAULT bg-light-primary text-light-on-primary text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer"
+                >
+                  Export {downloadFormat}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

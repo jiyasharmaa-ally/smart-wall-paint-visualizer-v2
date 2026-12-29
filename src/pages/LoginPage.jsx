@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import { PaintRoller, Mail, Lock, Eye, EyeOff } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useApp, ROUTES } from '../context/AppContext.jsx';
 import { IMAGES } from '../data/mockData.js';
+import { ARCHITECTURAL_EASE, AtelierReveal, MaskedLine } from '../components/MotionPrimitives.jsx';
 
 export function LoginPage() {
   const { navigate, setUser } = useApp();
@@ -31,175 +33,208 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[45%_55%]">
-      {/* Left Section (45%): Editorial Room Photography */}
-      <aside className="relative min-h-[300px] lg:min-h-screen overflow-hidden bg-dark-surface flex flex-col justify-between p-gutter-lg sm:p-gutter-xl">
-        <img
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[58%_42%] bg-light-surface">
+      {/* Left Luminous Editorial Photograph */}
+      <aside className="relative min-h-[300px] sm:min-h-[380px] lg:min-h-screen overflow-hidden bg-light-surface-container-high flex flex-col justify-between p-6 sm:p-10 lg:p-12">
+        <motion.img
+          initial={{ scale: 1.05, opacity: 0.9 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.1, ease: ARCHITECTURAL_EASE }}
           src={IMAGES.sageLiving}
-          alt="Modern living room with sage green painted walls and natural daylight"
+          alt="Luminous living room with muted sage green walls and warm oak furniture"
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/75 to-dark-surface/75" />
+        {/* Delicate scrim strictly along top/bottom edges so room daylight shines */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#1C1C19]/42 via-transparent to-[#1C1C19]/72 pointer-events-none"
+        />
 
         <button
           type="button"
           onClick={() => navigate(ROUTES.LANDING)}
-          className="relative z-10 flex items-center gap-gutter-sm text-left"
+          className="relative z-10 inline-flex items-center gap-3 text-left self-start cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FCF9F4]"
         >
-          <span className="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
-            <PaintRoller className="w-5 h-5" aria-hidden="true" />
-          </span>
-          <span className="font-headline text-title-lg text-dark-on-background">
-            Smart Wall Paint Visualizer
+          <span aria-hidden="true" className="w-2.5 h-2.5 bg-[#FCF9F4] inline-block" />
+          <span className="font-headline text-[19px] text-[#FCF9F4] tracking-[-0.01em]">
+            Smart Wall
           </span>
         </button>
 
-        <div className="relative z-10 flex flex-col gap-gutter-md max-w-md pt-gutter-xl">
-          <h1 className="font-display text-headline-lg-mobile lg:text-headline-lg text-dark-on-background text-balance">
-            Welcome Back to Your Creative Space.
-          </h1>
-          <p className="font-body text-body-lg text-dark-on-surface text-pretty">
-            Continue exploring colours and transforming your room into something beautiful.
+        <div className="relative z-10 max-w-lg flex flex-col gap-3">
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#FCF9F4]/80">
+            Plate II — Sage &amp; Oak Living Room
           </p>
-          <p className="font-label text-label-md text-dark-primary pt-gutter-xs">
-            Imagine It. Paint It. See It.
+          <h1 className="font-display font-medium text-[clamp(1.75rem,3vw,2.65rem)] leading-[1.12] tracking-[-0.02em] text-[#FCF9F4]">
+            Return to your <em className="italic font-normal">palette book.</em>
+          </h1>
+          <p className="font-body font-light text-[14px] sm:text-[15px] leading-[1.6] text-[#FCF9F4]/88 max-w-md hidden sm:block">
+            Pick up where you left off—revisit saved rooms, refined wall masks, and curated paint
+            pairings.
           </p>
         </div>
       </aside>
 
-      {/* Right Section (55%): Login Form */}
-      <main className="bg-light-surface flex flex-col justify-center px-gutter-md sm:px-gutter-xl py-gutter-xl">
-        <div className="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
-          <header className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">
-              Welcome Back
+      {/* Right Warm-Ivory Editorial Form */}
+      <main className="bg-light-surface flex flex-col justify-between px-6 sm:px-12 lg:px-14 py-8 sm:py-12">
+        <div className="flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.LANDING)}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Home</span>
+          </button>
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant">
+            Member Access
+          </span>
+        </div>
+
+        <div className="w-full max-w-sm mx-auto py-10 flex flex-col gap-9">
+          <header className="flex flex-col gap-2">
+            <h2 className="font-display font-medium text-[clamp(2rem,3vw,2.6rem)] leading-[1.08] tracking-[-0.02em] text-light-on-surface">
+              <MaskedLine>Sign in</MaskedLine>
             </h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
-              Log in to continue your design journey.
-            </p>
+            <AtelierReveal immediate delay={0.12} y={10}>
+              <p className="font-body font-light text-[15px] text-light-on-surface-variant">
+                Access your studio workspace and saved room studies.
+              </p>
+            </AtelierReveal>
           </header>
 
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs">
-              <label htmlFor="login-email" className="font-label text-label-md text-light-on-surface">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="login-email"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
+              >
                 Email Address
               </label>
-              <div className="relative flex items-center">
-                <Mail
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  id="login-email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="elena@atelierstudio.com"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.email ? 'border-light-error' : 'border-light-outline-variant'
-                  }`}
-                />
-              </div>
+              <input
+                id="login-email"
+                type="email"
+                autoComplete="email"
+                required
+                aria-invalid={errors.email}
+                aria-describedby={errors.email ? 'login-email-error' : undefined}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="elena@atelierstudio.com"
+                className={`w-full bg-transparent border-b py-2.5 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                  errors.email
+                    ? 'border-light-error focus:border-light-error'
+                    : 'border-light-outline-variant focus:border-light-primary'
+                }`}
+              />
               {errors.email && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="login-email-error" role="alert" className="font-body text-[12px] text-light-error pt-1">
                   Please enter a valid email address.
                 </p>
               )}
             </div>
 
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="login-password"
-                className="font-label text-label-md text-light-on-surface"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-light-on-surface-variant"
               >
                 Password
               </label>
               <div className="relative flex items-center">
-                <Lock
-                  className="w-5 h-5 text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
-                  aria-hidden="true"
-                />
                 <input
                   id="login-password"
                   type={showPassword ? 'text' : 'password'}
                   autoComplete="current-password"
                   required
+                  aria-invalid={errors.password}
+                  aria-describedby={errors.password ? 'login-password-error' : undefined}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className={`w-full rounded-md border bg-light-surface-container-lowest pl-11 pr-11 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/60 shadow-sm transition-colors duration-state-change focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary/20 ${
-                    errors.password ? 'border-light-error' : 'border-light-outline-variant'
+                  className={`w-full bg-transparent border-b pr-10 py-2.5 font-body text-[15px] text-light-on-surface placeholder:text-light-on-surface-variant/45 transition-colors focus:outline-none ${
+                    errors.password
+                      ? 'border-light-error focus:border-light-error'
+                      : 'border-light-outline-variant focus:border-light-primary'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-gutter-sm w-8 h-8 rounded-full flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  className="absolute right-0 w-9 h-9 flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5" aria-hidden="true" />
+                    <EyeOff className="w-4 h-4" aria-hidden="true" />
                   ) : (
-                    <Eye className="w-5 h-5" aria-hidden="true" />
+                    <Eye className="w-4 h-4" aria-hidden="true" />
                   )}
                 </button>
               </div>
               {errors.password && (
-                <p className="font-body text-body-sm text-light-error">
+                <p id="login-password-error" role="alert" className="font-body text-[12px] text-light-error pt-1">
                   Password must be at least 6 characters.
                 </p>
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
-              <label className="inline-flex items-center gap-gutter-sm cursor-pointer">
+            <div className="flex items-center justify-between gap-4 pt-1">
+              <label className="inline-flex items-center gap-2.5 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary"
+                  className="w-4 h-4 rounded-[2px] border-light-outline-variant accent-light-primary cursor-pointer"
                 />
-                <span className="font-body text-body-sm text-light-on-surface-variant">
-                  Remember Me
+                <span className="font-body text-[13px] text-light-on-surface-variant">
+                  Remember me
                 </span>
               </label>
               <button
                 type="button"
                 onClick={() => setEmail('elena@atelierstudio.com')}
-                className="font-label text-label-md text-light-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm"
+                className="font-body text-[13px] font-medium text-light-primary hover:underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
               >
-                Forgot Password?
+                Forgot password?
               </button>
             </div>
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 mt-gutter-xs"
+              className="group w-full inline-flex items-center justify-between rounded-[2px] bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 cursor-pointer mt-2"
             >
-              Login
+              <span>Enter Workspace</span>
+              <ArrowRight
+                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
             </button>
 
             {success && (
-              <p className="rounded-md bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-body text-body-sm text-center">
-                Welcome back! Redirecting to your Visualizer Studio...
+              <p
+                role="status"
+                aria-live="polite"
+                className="rounded-[2px] bg-light-secondary-container text-light-on-secondary-container px-4 py-3 font-body text-[13px]"
+              >
+                Welcome back. Opening your studio workspace…
               </p>
             )}
           </form>
 
-          <div className="flex items-center gap-gutter-md">
-            <div className="flex-1 h-px bg-light-outline-variant" />
-            <span className="font-label text-label-sm text-light-on-surface-variant">OR</span>
-            <div className="flex-1 h-px bg-light-outline-variant" />
+          <div className="flex items-center gap-4">
+            <div className="flex-1 h-px bg-light-outline-variant/65" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-light-on-surface-variant">
+              Or
+            </span>
+            <div className="flex-1 h-px bg-light-outline-variant/65" />
           </div>
 
           <button
             type="button"
             onClick={() => navigate(ROUTES.DASHBOARD)}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-md font-label text-label-lg shadow-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95"
+            className="w-full inline-flex items-center justify-center gap-3 rounded-[2px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors hover:border-light-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
           >
-            <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="#4285F4"
                 d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -219,18 +254,18 @@ export function LoginPage() {
             </svg>
             <span>Continue with Google</span>
           </button>
-
-          <p className="font-body text-body-md text-light-on-surface-variant text-center">
-            Don&apos;t have an account?
-            <button
-              type="button"
-              onClick={() => navigate(ROUTES.SIGNUP)}
-              className="font-label text-label-lg text-light-primary hover:underline ml-gutter-xs"
-            >
-              Create one.
-            </button>
-          </p>
         </div>
+
+        <p className="font-body text-[13px] text-light-on-surface-variant text-center">
+          New to Smart Wall?{' '}
+          <button
+            type="button"
+            onClick={() => navigate(ROUTES.SIGNUP)}
+            className="font-semibold text-light-primary hover:underline cursor-pointer rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+          >
+            Create an account
+          </button>
+        </p>
       </main>
     </div>
   );
