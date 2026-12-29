@@ -523,7 +523,7 @@ export default function PaintPreview() {
       {/* Main 3-Column Studio Workspace */}
       <main className="flex-1 max-w-[1600px] w-full mx-auto grid grid-cols-1 lg:grid-cols-[290px_minmax(0,1fr)_320px] lg:items-start gap-4 p-4 lg:p-5">
         {/* Left Panel: Paint Library */}
-        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6.25rem)]">
+        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col lg:self-start">
           <div className="shrink-0 flex items-center justify-between mb-3">
             <h2 className="font-display text-lg font-semibold">Paint Library</h2>
             <span className="text-[11px] font-mono text-light-on-surface-variant bg-light-surface-container px-2 py-0.5 rounded-sm">
@@ -571,7 +571,7 @@ export default function PaintPreview() {
             })}
           </div>
 
-          <div className="flex-1 min-h-0 lg:overflow-y-auto pr-1 grid grid-cols-2 gap-2.5 content-start">
+          <div className="flex-1 grid grid-cols-2 gap-2.5 content-start">
             {filteredSwatches.map((swatch) => {
               const isSelected = pendingSwatch.hex === swatch.hex;
               const isApplied = appliedSwatch.hex === swatch.hex;
@@ -646,7 +646,7 @@ export default function PaintPreview() {
         {/* Center Canvas Area */}
         <section
           ref={previewFrameRef}
-          className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-3 sm:p-4 flex flex-col gap-3"
+          className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-3 sm:p-4 flex flex-col gap-3 lg:sticky lg:top-[5.25rem] lg:self-start"
         >
           {/* Canvas Toolbar */}
           <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant/50">
@@ -755,7 +755,7 @@ export default function PaintPreview() {
           </div>
 
           {/* Room Image Container */}
-          <div className="relative flex-1 min-h-[380px] sm:min-h-[460px] rounded-md overflow-hidden bg-light-surface-container-high flex items-center justify-center">
+          <div className="relative flex-1 min-h-[380px] sm:min-h-[460px] lg:min-h-[340px] rounded-md overflow-hidden bg-light-surface-container-high flex items-center justify-center">
             <div
               ref={canvasBoxRef}
               className="relative w-full h-full select-none transition-transform duration-150"
@@ -764,7 +764,7 @@ export default function PaintPreview() {
               <img
                 src={activeProject.image}
                 alt={activeProject.name}
-                className="w-full h-full object-cover min-h-[380px] sm:min-h-[460px] max-h-[620px]"
+                className="w-full h-full object-cover min-h-[380px] sm:min-h-[460px] lg:min-h-[340px] max-h-[620px] lg:max-h-[min(620px,calc(100vh-17.5rem))]"
                 draggable={false}
               />
 
@@ -915,7 +915,7 @@ export default function PaintPreview() {
         </section>
 
         {/* Right Panel: Adjustment Controls */}
-        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col gap-5 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6.25rem)] lg:overflow-y-auto">
+        <aside className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg p-4 flex flex-col gap-5 lg:self-start">
           {/* Selected vs Applied */}
           <div>
             <h2 className="font-display text-lg font-semibold mb-3 flex items-center gap-2">
