@@ -96,10 +96,8 @@ export function AppSidebar({
       action: () => {
         if (onSettingsClick) {
           onSettingsClick();
-        } else if (isAdmin) {
-          navigate(ROUTES.ADMIN);
         } else {
-          navigate(ROUTES.DASHBOARD);
+          navigate(ROUTES.PROFILE_SETTINGS);
         }
       },
     },

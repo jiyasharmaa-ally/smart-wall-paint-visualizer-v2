@@ -20,6 +20,7 @@ export const ROUTES = {
   PAINT_PREVIEW: 'paint-preview',
   STUDIO: 'studio',
   MY_DESIGNS: 'my-designs',
+  PROFILE_SETTINGS: 'profile-settings',
   ADMIN: 'admin',
 };
 

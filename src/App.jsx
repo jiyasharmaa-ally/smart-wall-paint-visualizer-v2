@@ -12,6 +12,7 @@ import PaintPreview from './pages/PaintPreview.jsx';
 import VisualizerStudio from './pages/VisualizerStudio.jsx';
 import MyDesigns from './pages/MyDesigns.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
+import { ProfileSettings } from './pages/ProfileSettings.jsx';
 
 const AUTHENTICATED_ROUTES = new Set([
   ROUTES.DASHBOARD,
@@ -20,6 +21,7 @@ const AUTHENTICATED_ROUTES = new Set([
   ROUTES.PAINT_PREVIEW,
   ROUTES.STUDIO,
   ROUTES.MY_DESIGNS,
+  ROUTES.PROFILE_SETTINGS,
 ]);
 
 const ADMIN_ROUTES = new Set([ROUTES.ADMIN]);
@@ -44,6 +46,8 @@ function renderRoute(route) {
       return <VisualizerStudio />;
     case ROUTES.MY_DESIGNS:
       return <MyDesigns />;
+    case ROUTES.PROFILE_SETTINGS:
+      return <ProfileSettings />;
     case ROUTES.ADMIN:
       return <AdminDashboard />;
     case ROUTES.LANDING:
