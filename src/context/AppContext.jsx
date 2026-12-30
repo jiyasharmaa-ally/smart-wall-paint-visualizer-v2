@@ -7,6 +7,7 @@ import {
   INITIAL_ADMIN_COLOURS,
   INITIAL_ADMIN_PATTERNS,
 } from '../data/mockData.js';
+import { getCurrentUser } from '../services/authService.js';
 
 const AppContext = createContext(null);
 
@@ -98,9 +99,8 @@ function clearStoredAuth() {
 
 /**
  * Restore saved JWT and user from localStorage on startup.
- * Note: Restoring stored values does NOT verify that the token is still valid
- * or accepted by the backend. Server-side session verification will be added
- * in a later task.
+ * These values are verified against GET /api/auth/me on mount before
+ * protected routes are allowed to render.
  */
 function readStoredAuth() {
   try {
@@ -130,15 +130,63 @@ function readStoredAuth() {
   }
 }
 
+function classifySessionError(err) {
+  const status = typeof err?.status === 'number' ? err.status : 0;
+
+  if (err?.code === 'INVALID_RESPONSE') {
+    return {
+      kind: 'invalid_response',
+      status,
+      message:
+        err.message ||
+        'Received an unexpected response from the authentication server. Please try again.',
+    };
+  }
+
+  if (status === 0) {
+    return {
+      kind: 'network',
+      status: 0,
+      message:
+        err?.message ||
+        'Unable to reach the authentication server. Please check that the backend is running and try again.',
+    };
+  }
+
+  if (status >= 500) {
+    return {
+      kind: 'server',
+      status,
+      message:
+        err?.message ||
+        'The authentication server encountered a temporary error. Please try again shortly.',
+    };
+  }
+
+  return {
+    kind: 'unexpected',
+    status,
+    message:
+      err?.message ||
+      'Unable to verify your session right now. Please try again.',
+  };
+}
+
 export function AppProvider({ children }) {
   const [route, setRoute] = useState(readRouteFromHash);
   const pendingAnchorRef = useRef(false);
   const [authState, setAuthState] = useState(readStoredAuth);
-  const [isLoading, setIsLoading] = useState(false);
+  const initialTokenRef = useRef(authState.token);
+  const authActionVersionRef = useRef(0);
+  const verificationControllerRef = useRef(null);
+  const [isLoading, setIsLoading] = useState(() => Boolean(authState.token));
+  const [isSessionVerified, setIsSessionVerified] = useState(false);
+  const [sessionError, setSessionError] = useState(null);
 
   const user = authState.user;
   const token = authState.token;
-  const isAuthenticated = Boolean(token && user);
+  // Never treat cached credentials as authenticated until verification or login succeeds.
+  const isAuthenticated = Boolean(token && user && isSessionVerified);
 
   // Shared active project workflow state (Upload -> Wall Selection -> Paint Preview)
   const [activeProject, setActiveProject] = useState({
@@ -214,6 +262,107 @@ export function AppProvider({ children }) {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
+  const verifySession = useCallback(async (tokenToVerify) => {
+    const trimmedToken = typeof tokenToVerify === 'string' ? tokenToVerify.trim() : '';
+    if (!trimmedToken) {
+      return false;
+    }
+
+    if (verificationControllerRef.current) {
+      verificationControllerRef.current.abort();
+    }
+
+    const controller = new AbortController();
+    verificationControllerRef.current = controller;
+    const startVersion = authActionVersionRef.current;
+
+    const isCurrentAttempt = () =>
+      !controller.signal.aborted &&
+      verificationControllerRef.current === controller &&
+      authActionVersionRef.current === startVersion;
+
+    setIsLoading(true);
+
+    try {
+      const data = await getCurrentUser(trimmedToken, { signal: controller.signal });
+
+      if (!isCurrentAttempt()) {
+        return false;
+      }
+
+      const verifiedUser = sanitizeUser(data?.user);
+      if (
+        !data ||
+        typeof data !== 'object' ||
+        Array.isArray(data) ||
+        ('success' in data && data.success !== true) ||
+        !verifiedUser ||
+        !verifiedUser.email
+      ) {
+        setIsSessionVerified(false);
+        setSessionError({
+          kind: 'invalid_response',
+          status: 200,
+          message:
+            'Received an unexpected response from the authentication server. Please try again.',
+        });
+        return false;
+      }
+
+      setAuthState({ token: trimmedToken, user: verifiedUser });
+      setIsSessionVerified(true);
+      setSessionError(null);
+      return true;
+    } catch (err) {
+      if (err?.name === 'AbortError' || !isCurrentAttempt()) {
+        return false;
+      }
+
+      // Clear credentials only when the backend explicitly rejects the token (HTTP 401).
+      // Saved designs and other unrelated localStorage entries always remain untouched.
+      if (err?.status === 401) {
+        clearStoredAuth();
+        setAuthState({ token: null, user: null });
+        setIsSessionVerified(false);
+        setSessionError(null);
+        return false;
+      }
+
+      // Preserve stored token and cached user on temporary network, 5xx, or malformed
+      // responses, while keeping protected routes locked until verification succeeds.
+      setIsSessionVerified(false);
+      setSessionError(classifySessionError(err));
+      return false;
+    } finally {
+      if (isCurrentAttempt()) {
+        verificationControllerRef.current = null;
+        setIsLoading(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const storedToken = initialTokenRef.current;
+    if (!storedToken) {
+      return undefined;
+    }
+
+    verifySession(storedToken);
+
+    return () => {
+      if (verificationControllerRef.current) {
+        verificationControllerRef.current.abort();
+      }
+    };
+  }, [verifySession]);
+
+  const retrySessionVerification = useCallback(() => {
+    if (!authState.token) {
+      return Promise.resolve(false);
+    }
+    return verifySession(authState.token);
+  }, [authState.token, verifySession]);
+
   /**
    * Store an authenticated session (JWT + sanitized user) in state and localStorage.
    */
@@ -228,6 +377,12 @@ export function AppProvider({ children }) {
       throw new Error('A valid user object with an email is required to sign in.');
     }
 
+    if (verificationControllerRef.current) {
+      verificationControllerRef.current.abort();
+      verificationControllerRef.current = null;
+    }
+    authActionVersionRef.current += 1;
+
     try {
       localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, trimmedToken);
       localStorage.setItem(AUTH_USER_STORAGE_KEY, JSON.stringify(sanitizedUser));
@@ -236,6 +391,8 @@ export function AppProvider({ children }) {
     }
 
     setAuthState({ token: trimmedToken, user: sanitizedUser });
+    setIsSessionVerified(true);
+    setSessionError(null);
     setIsLoading(false);
     return sanitizedUser;
   }, []);
@@ -245,8 +402,15 @@ export function AppProvider({ children }) {
    * Saved designs and unrelated application data are preserved.
    */
   const logout = useCallback(() => {
+    if (verificationControllerRef.current) {
+      verificationControllerRef.current.abort();
+      verificationControllerRef.current = null;
+    }
+    authActionVersionRef.current += 1;
     clearStoredAuth();
     setAuthState({ token: null, user: null });
+    setIsSessionVerified(false);
+    setSessionError(null);
     setIsLoading(false);
   }, []);
 
@@ -342,7 +506,10 @@ export function AppProvider({ children }) {
     setUser,
     token,
     isAuthenticated,
+    isSessionVerified,
+    sessionError,
     isLoading,
+    retrySessionVerification,
     login,
     logout,
     updateUser,

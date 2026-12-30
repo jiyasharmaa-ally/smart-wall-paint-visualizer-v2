@@ -492,7 +492,7 @@ export function ProfileSettings() {
                     Session Status
                   </dt>
                   <dd className="font-body text-[15px] text-light-on-surface">
-                    {isAuthenticated ? 'Signed in (local session)' : 'Signed out'}
+                    {isAuthenticated ? 'Signed in (verified on startup)' : 'Signed out'}
                   </dd>
                 </div>
 
@@ -513,9 +513,13 @@ export function ProfileSettings() {
                   </dt>
                   <dd className="font-body text-[13.5px] leading-[1.6] text-light-on-surface-variant">
                     Your sign-in token and basic profile are saved in local browser storage so your
-                    session persists across page refreshes. Server-side token verification, password
-                    changes, and account deletion are not yet implemented because those backend
-                    endpoints are not available.
+                    session persists across page refreshes. When the app loads with a saved session,
+                    your token is verified once with the server before protected pages open. If the
+                    server rejects it (HTTP 401), your stored session is cleared and you are
+                    redirected to sign in. If the server is temporarily unavailable or returns an
+                    unexpected response, protected pages remain blocked while keeping your saved
+                    session so you can retry or sign out. Continuous background checks, password
+                    changes, and account deletion are not implemented yet.
                   </dd>
                 </div>
               </dl>
