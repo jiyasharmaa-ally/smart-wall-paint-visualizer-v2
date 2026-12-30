@@ -1,12 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
-import { Eye, EyeOff, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Eye, EyeOff, ArrowRight, ArrowLeft, Loader2 } from 'lucide-react';
 import { useApp, ROUTES } from '../context/AppContext.jsx';
+import { registerUser } from '../services/authService.js';
 import { IMAGES } from '../data/mockData.js';
 import { ARCHITECTURAL_EASE, AtelierReveal, MaskedLine } from '../components/MotionPrimitives.jsx';
 
 export function SignUpPage() {
-  const { navigate, setUser } = useApp();
+  const { navigate } = useApp();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -15,10 +16,23 @@ export function SignUpPage() {
   const [showPw, setShowPw] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [errors, setErrors] = useState({});
+  const [apiError, setApiError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const redirectTimerRef = useRef(null);
 
-  const handleSubmit = (e) => {
+  useEffect(() => {
+    return () => {
+      if (redirectTimerRef.current) {
+        clearTimeout(redirectTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting || success) return;
+
     const nextErrors = {
       name: name.trim().length < 2,
       email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
@@ -27,16 +41,42 @@ export function SignUpPage() {
       terms: !terms,
     };
     setErrors(nextErrors);
+    setApiError('');
 
     const isValid = !Object.values(nextErrors).some(Boolean);
-    setSuccess(isValid);
-    if (isValid) {
-      setUser((prev) => ({
-        ...prev,
+    if (!isValid) {
+      setSuccess(false);
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSuccess(false);
+
+    try {
+      await registerUser({
         name: name.trim(),
         email: email.trim(),
-      }));
-      setTimeout(() => navigate(ROUTES.DASHBOARD), 700);
+        password,
+      });
+
+      setSuccess(true);
+      redirectTimerRef.current = setTimeout(() => {
+        navigate(ROUTES.LOGIN);
+      }, 1200);
+    } catch (err) {
+      if (err?.status === 409) {
+        setApiError(
+          err.message && err.message.trim()
+            ? err.message.trim()
+            : 'An account with this email is already registered. Please sign in instead.'
+        );
+      } else if (err?.message && err.message.trim()) {
+        setApiError(err.message.trim());
+      } else {
+        setApiError('Unable to create your account right now. Please try again.');
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -295,14 +335,30 @@ export function SignUpPage() {
 
             <button
               type="submit"
-              className="group w-full inline-flex items-center justify-between rounded-[2px] bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 cursor-pointer mt-1"
+              disabled={isSubmitting || success}
+              aria-busy={isSubmitting}
+              className="group w-full inline-flex items-center justify-between rounded-[2px] bg-light-primary text-light-on-primary px-6 py-3.5 font-label text-[12px] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 cursor-pointer disabled:opacity-70 disabled:cursor-not-allowed mt-1"
             >
-              <span>Create Account</span>
-              <ArrowRight
-                className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
+              <span>{isSubmitting ? 'Creating Account…' : 'Create Account'}</span>
+              {isSubmitting ? (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              )}
             </button>
+
+            {apiError && (
+              <p
+                role="alert"
+                aria-live="assertive"
+                className="rounded-[2px] bg-light-error-container text-light-on-error-container px-4 py-3 font-body text-[13px]"
+              >
+                {apiError}
+              </p>
+            )}
 
             {success && (
               <p
@@ -310,7 +366,7 @@ export function SignUpPage() {
                 aria-live="polite"
                 className="rounded-[2px] bg-light-secondary-container text-light-on-secondary-container px-4 py-3 font-body text-[13px]"
               >
-                Account created. Opening your studio workspace…
+                Account created successfully. Please sign in.
               </p>
             )}
           </form>
@@ -323,31 +379,41 @@ export function SignUpPage() {
             <div className="flex-1 h-px bg-light-outline-variant/65" />
           </div>
 
-          <button
-            type="button"
-            onClick={() => navigate(ROUTES.DASHBOARD)}
-            className="w-full inline-flex items-center justify-center gap-3 rounded-[2px] bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.12em] transition-colors hover:border-light-on-surface cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-          >
-            <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="#4285F4"
-                d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
-              />
-            </svg>
-            <span>Continue with Google</span>
-          </button>
+          <div className="flex flex-col gap-2">
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              aria-describedby="signup-google-unavailable"
+              className="w-full inline-flex items-center justify-center gap-3 rounded-[2px] bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant/75 px-6 py-3 font-label text-[12px] font-semibold uppercase tracking-[0.12em] opacity-60 cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+            >
+              <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="#4285F4"
+                  d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                />
+                <path
+                  fill="#34A853"
+                  d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"
+                />
+                <path
+                  fill="#FBBC05"
+                  d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"
+                />
+                <path
+                  fill="#EA4335"
+                  d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
+                />
+              </svg>
+              <span>Continue with Google</span>
+            </button>
+            <p
+              id="signup-google-unavailable"
+              className="font-body text-[11px] text-light-on-surface-variant text-center"
+            >
+              Google sign-up is not available yet.
+            </p>
+          </div>
         </div>
 
         <p className="font-body text-[13px] text-light-on-surface-variant text-center">
