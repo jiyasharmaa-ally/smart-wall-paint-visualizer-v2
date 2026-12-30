@@ -787,8 +787,8 @@ export default function AdminDashboard() {
               </span>
             ) : (
               <img
-                src={user.avatar}
-                alt={user.name}
+                src={user?.avatar}
+                alt={user?.name || 'Admin avatar'}
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarFailed(true)}
                 className="w-8 h-8 rounded-[2px] object-cover ring-1 ring-light-outline-variant/65 shrink-0"
@@ -796,7 +796,7 @@ export default function AdminDashboard() {
             )}
             <div className="min-w-0">
               <p className="font-body text-[12.5px] font-medium text-light-on-surface truncate">
-                {user.name}
+                {user?.name || ''}
               </p>
               <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-light-on-surface-variant">
                 Platform Admin
@@ -1072,7 +1072,7 @@ export default function AdminDashboard() {
                 }}
                 aria-expanded={profileOpen}
                 aria-haspopup="menu"
-                aria-label={`Account menu for ${user.name}`}
+                aria-label={`Account menu for ${user?.name || 'account'}`}
                 className="flex items-center gap-2.5 py-1 pl-0.5 pr-1 rounded-[2px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45"
               >
                 {avatarFailed || !user?.avatar ? (
@@ -1081,8 +1081,8 @@ export default function AdminDashboard() {
                   </span>
                 ) : (
                   <img
-                    src={user.avatar}
-                    alt={user.name}
+                    src={user?.avatar}
+                    alt={user?.name || 'Admin avatar'}
                     referrerPolicy="no-referrer"
                     onError={() => setAvatarFailed(true)}
                     className="w-8 h-8 rounded-[2px] object-cover ring-1 ring-light-outline-variant/65 shrink-0"
@@ -1110,10 +1110,10 @@ export default function AdminDashboard() {
                   >
                     <div className="px-4 py-3 border-b border-light-outline-variant/45">
                       <p className="font-headline text-[15px] text-light-on-surface truncate">
-                        {user.name}
+                        {user?.name || ''}
                       </p>
                       <p className="font-body text-[11.5px] text-light-on-surface-variant truncate">
-                        {user.email}
+                        {user?.email || ''}
                       </p>
                     </div>
                     <div className="px-4 py-1.5 flex flex-col">

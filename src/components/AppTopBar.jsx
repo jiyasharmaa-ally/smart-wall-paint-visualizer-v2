@@ -265,10 +265,10 @@ export function AppTopBar({
             }}
             aria-expanded={profileOpen}
             aria-haspopup="menu"
-            aria-label={`Account menu for ${user.name}`}
+            aria-label={`Account menu for ${user?.name || 'account'}`}
             className="group relative flex items-center gap-2.5 py-1 pl-0.5 pr-1 cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 rounded-[2px]"
           >
-            {avatarFailed || !user.avatar ? (
+            {avatarFailed || !user?.avatar ? (
               <span
                 aria-hidden="true"
                 className="w-8 h-8 rounded-[2px] bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-[12px] font-medium shrink-0"
@@ -277,15 +277,15 @@ export function AppTopBar({
               </span>
             ) : (
               <img
-                src={user.avatar}
-                alt={user.name}
+                src={user?.avatar}
+                alt={user?.name || 'User avatar'}
                 referrerPolicy="no-referrer"
                 onError={() => setAvatarFailed(true)}
                 className="w-8 h-8 rounded-[2px] object-cover ring-1 ring-light-outline-variant/65 shrink-0"
               />
             )}
             <span className="hidden md:inline font-body text-[12.5px] font-medium tracking-[0.01em] text-light-on-surface whitespace-nowrap">
-              {user.name}
+              {user?.name || ''}
             </span>
             <ChevronDown
               strokeWidth={1.35}
@@ -306,10 +306,10 @@ export function AppTopBar({
               >
                 <div className="px-5 py-3.5 border-b border-light-outline-variant/45">
                   <p className="font-headline text-[15px] font-normal text-light-on-surface truncate">
-                    {user.name}
+                    {user?.name || ''}
                   </p>
                   <p className="font-body text-[11.5px] text-light-on-surface-variant truncate mt-0.5">
-                    {user.email}
+                    {user?.email || ''}
                   </p>
                 </div>
 
