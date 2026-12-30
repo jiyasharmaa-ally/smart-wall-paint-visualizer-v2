@@ -11,7 +11,7 @@ export function AppTopBar({
   onSearchChange,
   searchPlaceholder = 'Search projects or shades...',
 }) {
-  const { user, navigate } = useApp();
+  const { user, navigate, logout } = useApp();
   const prefersReducedMotion = useReducedMotion();
   const [profileOpen, setProfileOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -314,23 +314,25 @@ export function AppTopBar({
                 </div>
 
                 <div className="px-5 py-1.5 flex flex-col">
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setProfileOpen(false);
-                      navigate(ROUTES.ADMIN);
-                    }}
-                    className="group w-full flex items-center justify-between py-2.5 border-b border-light-outline-variant/35 font-body text-[13px] text-light-on-surface hover:text-light-primary cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 focus-visible:ring-inset"
-                  >
-                    <span className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]">
-                      Admin Console
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="w-1.5 h-1.5 bg-light-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-                    />
-                  </button>
+                  {user?.role === 'admin' && (
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileOpen(false);
+                        navigate(ROUTES.ADMIN);
+                      }}
+                      className="group w-full flex items-center justify-between py-2.5 border-b border-light-outline-variant/35 font-body text-[13px] text-light-on-surface hover:text-light-primary cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 focus-visible:ring-inset"
+                    >
+                      <span className="transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]">
+                        Admin Console
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="w-1.5 h-1.5 bg-light-primary opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                      />
+                    </button>
+                  )}
                   <button
                     type="button"
                     role="menuitem"
@@ -353,6 +355,7 @@ export function AppTopBar({
                     role="menuitem"
                     onClick={() => {
                       setProfileOpen(false);
+                      logout();
                       navigate(ROUTES.LOGIN);
                     }}
                     className="group w-full flex items-center justify-between py-2.5 font-body text-[13px] text-light-on-surface-variant hover:text-light-error cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 focus-visible:ring-inset"

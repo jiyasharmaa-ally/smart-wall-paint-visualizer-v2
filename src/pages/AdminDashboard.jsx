@@ -296,6 +296,7 @@ function ProjectImage({ src, alt, className = '' }) {
 export default function AdminDashboard() {
   const {
     navigate,
+    logout,
     user,
     adminUsers,
     setAdminUsers,
@@ -814,7 +815,10 @@ export default function AdminDashboard() {
 
           <button
             type="button"
-            onClick={() => navigate(ROUTES.LOGIN)}
+            onClick={() => {
+              logout();
+              navigate(ROUTES.LOGIN);
+            }}
             className="w-full min-h-[36px] flex items-center justify-between py-1.5 border-t border-light-outline-variant/40 font-body text-[12.5px] text-light-on-surface-variant hover:text-light-error cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 rounded-[2px]"
           >
             <span>Logout</span>
@@ -898,6 +902,7 @@ export default function AdminDashboard() {
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
+                    logout();
                     navigate(ROUTES.LOGIN);
                   }}
                   className="w-full min-h-[40px] flex items-center justify-between py-2 border-t border-light-outline-variant/40 font-body text-[13px] text-light-on-surface-variant hover:text-light-error cursor-pointer"
@@ -1129,6 +1134,7 @@ export default function AdminDashboard() {
                         role="menuitem"
                         onClick={() => {
                           setProfileOpen(false);
+                          logout();
                           navigate(ROUTES.LOGIN);
                         }}
                         className="w-full py-2.5 flex items-center justify-between font-body text-[12.5px] text-light-on-surface-variant hover:text-light-error cursor-pointer"

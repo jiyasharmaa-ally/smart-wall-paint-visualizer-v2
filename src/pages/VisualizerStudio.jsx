@@ -47,6 +47,18 @@ const PATTERNS = [
 export default function VisualizerStudio() {
   const { navigate, user, activeProject, setActiveProject, saveCurrentDesign } = useApp();
   const prefersReducedMotion = useReducedMotion();
+  const [avatarFailed, setAvatarFailed] = useState(false);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [user?.avatar]);
+
+  const userInitials = (user?.name || 'SW')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || '')
+    .join('');
 
   const [roomImage, setRoomImage] = useState(activeProject.image || ROOM_PRESETS[0].img);
   const [roomTitle, setRoomTitle] = useState(activeProject.name || ROOM_PRESETS[0].title);
@@ -555,13 +567,15 @@ export default function VisualizerStudio() {
             >
               Palettes
             </button>
-            <button
-              type="button"
-              onClick={() => navigate(ROUTES.ADMIN)}
-              className="px-3 py-1.5 rounded-sm text-xs font-semibold text-light-on-surface-variant hover:text-light-on-background cursor-pointer"
-            >
-              Admin
-            </button>
+            {user?.role === 'admin' && (
+              <button
+                type="button"
+                onClick={() => navigate(ROUTES.ADMIN)}
+                className="px-3 py-1.5 rounded-sm text-xs font-semibold text-light-on-surface-variant hover:text-light-on-background cursor-pointer"
+              >
+                Admin
+              </button>
+            )}
           </nav>
         </div>
 
@@ -626,12 +640,25 @@ export default function VisualizerStudio() {
             <span className="hidden sm:inline">Save Design</span>
           </button>
 
-          <img
-            src={user.avatar}
-            alt={user.name}
-            className="w-8 h-8 rounded-full object-cover border border-light-outline-variant hidden lg:block cursor-pointer"
-            onClick={() => navigate(ROUTES.DASHBOARD)}
-          />
+          {avatarFailed || !user?.avatar ? (
+            <button
+              type="button"
+              onClick={() => navigate(ROUTES.DASHBOARD)}
+              aria-label={user?.name ? `Open dashboard for ${user.name}` : 'Open dashboard'}
+              title={user?.name || 'Account'}
+              className="w-8 h-8 rounded-full bg-light-primary text-light-on-primary text-xs font-semibold hidden lg:flex items-center justify-center border border-light-outline-variant cursor-pointer shrink-0"
+            >
+              {userInitials}
+            </button>
+          ) : (
+            <img
+              src={user.avatar}
+              alt={user?.name || 'User avatar'}
+              onError={() => setAvatarFailed(true)}
+              className="w-8 h-8 rounded-full object-cover border border-light-outline-variant hidden lg:block cursor-pointer"
+              onClick={() => navigate(ROUTES.DASHBOARD)}
+            />
+          )}
         </div>
       </header>
 

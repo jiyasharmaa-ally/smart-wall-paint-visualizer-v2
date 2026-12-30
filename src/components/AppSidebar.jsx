@@ -23,7 +23,8 @@ export function AppSidebar({
   onHelpClick,
   onSettingsClick,
 }) {
-  const { navigate } = useApp();
+  const { navigate, user, logout } = useApp();
+  const isAdmin = user?.role === 'admin';
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
@@ -95,21 +96,27 @@ export function AppSidebar({
       action: () => {
         if (onSettingsClick) {
           onSettingsClick();
-        } else {
+        } else if (isAdmin) {
           navigate(ROUTES.ADMIN);
+        } else {
+          navigate(ROUTES.DASHBOARD);
         }
       },
     },
-    {
-      key: 'admin',
-      index: '07',
-      label: 'Admin Console',
-      icon: ShieldCheck,
-      action: () => navigate(ROUTES.ADMIN),
-    },
+    ...(isAdmin
+      ? [
+          {
+            key: 'admin',
+            index: '07',
+            label: 'Admin Console',
+            icon: ShieldCheck,
+            action: () => navigate(ROUTES.ADMIN),
+          },
+        ]
+      : []),
     {
       key: 'help',
-      index: '08',
+      index: isAdmin ? '08' : '07',
       label: 'Help & Support',
       icon: HelpCircle,
       action: () => {
@@ -267,7 +274,10 @@ export function AppSidebar({
         <div className="shrink-0 px-6 py-4 border-t border-light-outline-variant/45">
           <button
             type="button"
-            onClick={() => navigate(ROUTES.LOGIN)}
+            onClick={() => {
+              logout();
+              navigate(ROUTES.LOGIN);
+            }}
             className="group relative w-full min-h-[38px] flex items-center justify-between py-1.5 text-left text-light-on-surface-variant hover:text-light-primary cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45 rounded-[2px]"
           >
             <span className="font-body text-[13px] font-normal tracking-[0.01em] whitespace-nowrap transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]">
@@ -359,6 +369,7 @@ export function AppSidebar({
                   type="button"
                   onClick={() => {
                     if (onCloseMobile) onCloseMobile();
+                    logout();
                     navigate(ROUTES.LOGIN);
                   }}
                   className="w-full min-h-[44px] flex items-center justify-between py-2 text-light-on-surface-variant hover:text-light-primary cursor-pointer transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary/45"
